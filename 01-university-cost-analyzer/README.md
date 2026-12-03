@@ -5,6 +5,9 @@ A Python, SQLite, and Pandas data pipeline comparing Bachelor's in Computer Scie
 ## Cost Comparison Chart
 ![Cost Comparison Chart](cost_comparison_chart.png)
 
+## Cost university excel 
+![Cost university excel](university_costs_2027.csv)
+
 ## Tech Stack
 - **Python 3.13**
 - **SQLite3** (relational table creation & SQL cost ranking)
