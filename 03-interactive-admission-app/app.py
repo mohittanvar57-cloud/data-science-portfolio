@@ -80,7 +80,9 @@ col_pred, col_chart = st.columns([1.1, 1.2])
 with col_pred:
     st.subheader("🤖 AI Pathway Prediction")
     st.success(f"**Recommended Track:** {prediction}")
-    st.metric("Academic Readiness Score", f"{round((class12 * 0.45) + (math_score * 0.35) + (ielts * 2.5) + (5 if has_cert else 0), 1)} / 100")
+    raw_score = (class12 * 0.45) + (math_score * 0.35) + (ielts * 2.5) + (5 if has_cert else 0)
+    readiness_score = min(100.0, round(raw_score, 1))
+    st.metric("Academic Readiness Score", f"{readiness_score} / 100")
     if math_score < 60:
         st.warning("**Math Note:** Since Class XII Math is below 60%, select universities offering **Year-1 Math Upgrading** (Canada) or an **Integrated Foundation Year** (UK).")
     else:
@@ -115,7 +117,7 @@ with tab_ca:
     c1, c2 = st.columns(2)
     with c1:
         ca_tuition = st.number_input("Canada Annual Tuition (CAD $)", value=21500, step=500)
-        ca_gic = st.number_input("IRCC Mandatory GIC Deposit (CAD $)", value=23448, step=500)
+        ca_gic = st.number_input("IRCC Mandatory GIC Deposit (CAD $)", value=22895, step=500)
     with c2:
         ca_total = ca_tuition + ca_gic
         st.metric("Canada Year-1 Proof of Funds", f"CAD ${ca_total:,}")
