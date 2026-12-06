@@ -1,6 +1,6 @@
 # Top-5 Country University & Visa Eligibility Finder
 
-[![Open Live App](https://img.shields.io/badge/Launch_Live_Web_App-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit&logoColor=white)](https://YOUR-5-COUNTRY-APP-URL.streamlit.app)
+[![Open Live App](https://img.shields.io/badge/Launch_Live_Web_App-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit&logoColor=white)](https://mohittanvar57-c-04-five-country-university-finderapp-wy7fab.streamlit.app/)
 
 An interactive Python and Streamlit application comparing undergraduate IT, Computer Science, and AI/ML pathways across **Canada, USA, UK, Australia, and New Zealand** with automated academic/IELTS eligibility checks, pathway routing (Direct Entry, Math Upgrading, Integrated Foundation Year, and Diploma-to-Degree), and tuition + living expense visualizations.
 
