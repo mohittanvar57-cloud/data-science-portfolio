@@ -11,6 +11,6 @@ An interactive Pac-Man–style arcade game and Python Data Structures & Algorith
 | **Cyan Bot** | Predictive Vector Ambush | $O(E \log V)$ | Targets 3 tiles ahead of the player's velocity vector |
 
 ## Additional Game Built on External Platform
-* **Game Title:** *[Add Your External Game Name Here]*
-* **Platform & Live Link:** *[Paste Your Share Link Here]*
-* **Mechanics Implemented:** Event-driven collision detection, score tracking, and progressive difficulty stages.
+* **Game Title:** RUN ON
+* **Platform & Live Link:**  https://mohittanvar57-cloud.github.io/data-science-portfolio/05-ai-pathfinding-maze-runner/
+ **Mechanics Implemented:** Event-driven collision detection, score tracking, and progressive difficulty stages.
