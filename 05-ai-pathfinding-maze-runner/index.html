@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Pathfinding Maze Runner | Mohit Kumar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 18px 12px;
+    }
+    h1 { font-size: 1.5rem; color: #38bdf8; margin-bottom: 4px; letter-spacing: 0.5px; }
+    .subtitle { font-size: 0.88rem; color: #94a3b8; margin-bottom: 12px; text-align: center; }
+    .hud {
+      display: flex;
+      gap: 18px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 8px 18px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hud span b { color: #38bdf8; }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #334155; }
+    button.secondary.active { background: #059669; }
+    canvas {
+      background: #020617;
+      border: 2px solid #38bdf8;
+      border-radius: 8px;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+      max-width: 100%;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .dpad button { padding: 10px; font-size: 1rem; background: #1e293b; border: 1px solid #475569; }
+  </style>
+</head>
+<body>
+  <h1>AI Pathfinding Maze Runner</h1>
+  <p class="subtitle">Use <b>Arrow Keys</b> or <b>WASD</b> to collect all data orbs while evading real-time Graph-Search AI bots</p>
+
+  <div class="hud">
+    <span>Score: <b id="score">0</b></span>
+    <span>Lives: <b id="lives">3</b></span>
+    <span>Level: <b id="level">1</b></span>
+    <span>Power Mode: <b id="powerStatus">OFF</b></span>
+  </div>
+
+  <div class="controls">
+    <button id="togglePathsBtn" class="secondary active" onclick="togglePaths()">AI Path Visualizer: ON</button>
+    <button onclick="resetGame()">Restart Game</button>
+  </div>
+
+  <canvas id="gameCanvas" width="532" height="532"></canvas>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#facc15"></i>Runner (You)</span>
+    <span><i class="dot" style="background:#ef4444"></i>Red Bot: <b>A* Manhattan</b></span>
+    <span><i class="dot" style="background:#ec4899"></i>Pink Bot: <b>BFS Shortest Path</b></span>
+    <span><i class="dot" style="background:#06b6d4"></i>Cyan Bot: <b>Predictive Ambush</b></span>
+  </div>
+
+  <div class="dpad">
+    <div></div><button onclick="setDir(0,-1)">▲</button><div></div>
+    <button onclick="setDir(-1,0)">◀</button><button onclick="setDir(0,1)">▼</button><button onclick="setDir(1,0)">▶</button>
+  </div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const TILE = 28;
+const ROWS = 19, COLS = 19;
+
+// 1 = Wall, 0 = Dot, 2 = Power Pellet, 3 = Empty
+const BASE_MAP = [
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  [1,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,1],
+  [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
+  [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+  [1,0,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,0,1],
+  [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1],
+  [1,1,1,1,0,1,1,1,3,1,3,1,1,1,0,1,1,1,1],
+  [1,3,3,1,0,1,3,3,3,3,3,3,3,1,0,1,3,3,1],
+  [1,1,1,1,0,1,3,1,1,3,1,1,3,1,0,1,1,1,1],
+  [3,3,3,3,0,3,3,1,3,3,3,1,3,3,0,3,3,3,3],
+  [1,1,1,1,0,1,3,1,1,1,1,1,3,1,0,1,1,1,1],
+  [1,3,3,1,0,1,3,3,3,3,3,3,3,1,0,1,3,3,1],
+  [1,1,1,1,0,1,3,1,1,1,1,1,3,1,0,1,1,1,1],
+  [1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1],
+  [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
+  [1,2,0,1,0,0,0,0,0,3,0,0,0,0,0,1,0,2,1],
+  [1,1,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,1],
+  [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,1],
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+];
+
+let grid = [], score = 0, lives = 3, level = 1, powerTimer = 0, showPaths = true;
+let player = { x: 9, y: 15, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
+let ghosts = [];
+let tick = 0;
+
+function cloneMap() {
+  return BASE_MAP.map(row => [...row]);
+}
+
+function initGhosts() {
+  ghosts = [
+    { name: "A*", x: 9, y: 9, color: "#ef4444", algo: "astar", path: [] },
+    { name: "BFS", x: 8, y: 9, color: "#ec4899", algo: "bfs", path: [] },
+    { name: "Ambush", x: 10, y: 9, color: "#06b6d4", algo: "ambush", path: [] }
+  ];
+}
+
+function resetPositions() {
+  player = { x: 9, y: 15, dx: 0, dy: 0, nextDx: 0, nextDy: 0 };
+  initGhosts();
+}
+
+function resetGame() {
+  grid = cloneMap();
+  score = 0;
+  lives = 3;
+  level = 1;
+  powerTimer = 0;
+  resetPositions();
+  updateHUD();
+}
+
+function togglePaths() {
+  showPaths = !showPaths;
+  const btn = document.getElementById("togglePathsBtn");
+  btn.textContent = `AI Path Visualizer: ${showPaths ? "ON" : "OFF"}`;
+  btn.classList.toggle("active", showPaths);
+}
+
+function setDir(dx, dy) {
+  player.nextDx = dx;
+  player.nextDy = dy;
+}
+
+window.addEventListener("keydown", e => {
+  if (["ArrowUp","w","W"].includes(e.key)) setDir(0, -1);
+  if (["ArrowDown","s","S"].includes(e.key)) setDir(0, 1);
+  if (["ArrowLeft","a","A"].includes(e.key)) setDir(-1, 0);
+  if (["ArrowRight","d","D"].includes(e.key)) setDir(1, 0);
+});
+
+function wrapX(x) {
+  if (x < 0) return COLS - 1;
+  if (x >= COLS) return 0;
+  return x;
+}
+
+function isWalkable(x, y) {
+  x = wrapX(x);
+  if (y < 0 || y >= ROWS) return false;
+  return grid[y][x] !== 1;
+}
+
+// Graph Search Pathfinding (A* and BFS)
+function findPath(start, goal, useHeuristic) {
+  const key = (p) => `${p.x},${p.y}`;
+  const open = [{ x: start.x, y: start.y, g: 0, f: 0, path: [] }];
+  const visited = new Set([key(start)]);
+
+  while (open.length > 0) {
+    if (useHeuristic) open.sort((a, b) => a.f - b.f);
+    const curr = open.shift();
+    if (curr.x === goal.x && curr.y === goal.y) return curr.path;
+
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    for (const [dx, dy] of dirs) {
+      const nx = wrapX(curr.x + dx);
+      const ny = curr.y + dy;
+      const k = `${nx},${ny}`;
+      if (isWalkable(nx, ny) && !visited.has(k)) {
+        visited.add(k);
+        const g = curr.g + 1;
+        const h = useHeuristic ? Math.abs(nx - goal.x) + Math.abs(ny - goal.y) : 0;
+        open.push({ x: nx, y: ny, g, f: g + h, path: [...curr.path, { x: nx, y: ny }] });
+      }
+    }
+  }
+  return [];
+}
+
+function update() {
+  if (lives <= 0) return;
+
+  // Player movement
+  if (isWalkable(player.x + player.nextDx, player.y + player.nextDy)) {
+    player.dx = player.nextDx;
+    player.dy = player.nextDy;
+  }
+  if (isWalkable(player.x + player.dx, player.y + player.dy)) {
+    player.x = wrapX(player.x + player.dx);
+    player.y += player.dy;
+  }
+
+  // Collect dots / power pellets
+  const cell = grid[player.y][player.x];
+  if (cell === 0) {
+    grid[player.y][player.x] = 3;
+    score += 10;
+  } else if (cell === 2) {
+    grid[player.y][player.x] = 3;
+    score += 50;
+    powerTimer = 35;
+  }
+
+  if (powerTimer > 0) powerTimer--;
+
+  // Move ghosts slightly slower than player on Level 1
+  const ghostMoveInterval = level === 1 ? 2 : 1;
+  if (tick % ghostMoveInterval === 0) {
+    for (const g of ghosts) {
+      let target = { x: player.x, y: player.y };
+      if (powerTimer > 0) {
+        // Flee to opposite corner when Power Pellet active
+        target = { x: player.x < 9 ? 17 : 1, y: player.y < 9 ? 17 : 1 };
+      } else if (g.algo === "ambush") {
+        const ax = wrapX(player.x + player.dx * 3);
+        const ay = Math.max(1, Math.min(ROWS - 2, player.y + player.dy * 3));
+        if (isWalkable(ax, ay)) target = { x: ax, y: ay };
+      }
+
+      const path = findPath({ x: g.x, y: g.y }, target, g.algo !== "bfs");
+      g.path = path;
+      if (path.length > 0) {
+        g.x = path[0].x;
+        g.y = path[0].y;
+      }
+    }
+  }
+
+  // Check collisions
+  for (const g of ghosts) {
+    if (g.x === player.x && g.y === player.y) {
+      if (powerTimer > 0) {
+        score += 200;
+        g.x = 9; g.y = 9;
+      } else {
+        lives--;
+        if (lives > 0) resetPositions();
+      }
+    }
+  }
+
+  // Check level clear
+  const remainingDots = grid.flat().filter(v => v === 0 || v === 2).length;
+  if (remainingDots === 0) {
+    level++;
+    grid = cloneMap();
+    resetPositions();
+  }
+
+  updateHUD();
+  tick++;
+}
+
+function updateHUD() {
+  document.getElementById("score").textContent = score;
+  document.getElementById("lives").textContent = lives;
+  document.getElementById("level").textContent = level;
+  document.getElementById("powerStatus").textContent = powerTimer > 0 ? `ACTIVE (${powerTimer})` : "OFF";
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Draw maze walls and pellets
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const val = grid[r][c];
+      const px = c * TILE, py = r * TILE;
+      if (val === 1) {
+        ctx.fillStyle = "#1e3a8a";
+        ctx.fillRect(px + 1, py + 1, TILE - 2, TILE - 2);
+      } else if (val === 0) {
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(px + TILE / 2, py + TILE / 2, 3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (val === 2) {
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(px + TILE / 2, py + TILE / 2, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // Draw AI Pathfinding Overlay
+  if (showPaths) {
+    for (const g of ghosts) {
+      ctx.strokeStyle = powerTimer > 0 ? "#60a5fa" : g.color;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      ctx.moveTo(g.x * TILE + TILE / 2, g.y * TILE + TILE / 2);
+      for (const step of g.path) {
+        ctx.lineTo(step.x * TILE + TILE / 2, step.y * TILE + TILE / 2);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+    }
+  }
+
+  // Draw Player
+  ctx.fillStyle = "#facc15";
+  ctx.beginPath();
+  ctx.arc(player.x * TILE + TILE / 2, player.y * TILE + TILE / 2, TILE * 0.4, 0.2 * Math.PI, 1.8 * Math.PI);
+  ctx.lineTo(player.x * TILE + TILE / 2, player.y * TILE + TILE / 2);
+  ctx.fill();
+
+  // Draw Ghosts
+  for (const g of ghosts) {
+    ctx.fillStyle = powerTimer > 0 ? "#3b82f6" : g.color;
+    const gx = g.x * TILE + TILE / 2;
+    const gy = g.y * TILE + TILE / 2;
+    ctx.beginPath();
+    ctx.arc(gx, gy - 2, TILE * 0.38, Math.PI, 0);
+    ctx.lineTo(gx + TILE * 0.38, gy + TILE * 0.36);
+    ctx.lineTo(gx - TILE * 0.38, gy + TILE * 0.36);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  if (lives <= 0) {
+    ctx.fillStyle = "rgba(2, 6, 23, 0.82)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#f87171";
+    ctx.font = "bold 32px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 12);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "16px Segoe UI";
+    ctx.fillText(`Final Score: ${score} — Click 'Restart Game'`, canvas.width / 2, canvas.height / 2 + 22);
+  }
+}
+
+resetGame();
+setInterval(() => {
+  update();
+  draw();
+}, 165);
+</script>
+</body>
+</html>
