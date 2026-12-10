@@ -1,5 +1,5 @@
 # Real-Time Stock & Crypto Anomaly Detector
-[![Launch Live Web App](https://img.shields.io/badge/Launch_Live_Web_App-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit&logoColor=white)](https://YOUR-MARKET-APP-URL.streamlit.app/)
+[![Launch Live Web App](https://img.shields.io/badge/Launch_Live_Web_App-Streamlit-ff4b4b?style=for-the-badge&logo=streamlit&logoColor=white)](https://mohittanvar57-cloud-data-s-06-market-anomaly-detectorapp-fm33ly.streamlit.app/)
 
 An end-to-end financial time-series application that ingests live stock, index, and cryptocurrency OHLCV data via **Yahoo Finance (`yfinance`)**, computes rolling quantitative volatility indicators, and applies **Unsupervised Machine Learning (`IsolationForest`)** to flag abnormal price and volume shocks.
 
