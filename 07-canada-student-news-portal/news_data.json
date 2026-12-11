@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-12-11 15:56 UTC",
-  "total_articles": 34,
+  "last_updated_utc": "2026-12-11 16:01 UTC",
+  "total_articles": 32,
   "sources_count": 5,
   "articles": [
     {
@@ -72,26 +72,6 @@
       "published": "Mon, 17 Aug 2026 07:00:00 GMT",
       "summary": "Visitor visas for workers and students: How to apply from inside Canada Canada.ca",
       "banner": "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1200&q=80"
-    },
-    {
-      "title": "Canada updates temporary residence application timelines",
-      "link": "https://www.cicnews.com/2026/12/canada-updates-temporary-residence-application-timelines-1283451.html",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#1d4ed8",
-      "published": "Thu, 10 Dec 2026 16:11:14 +0000",
-      "summary": "Immigration, Refugees and Citizenship Canada (IRCC) has published updated processing times for temporary residence applications, reflecting changes in estimated wait times between Dec. 2 and Dec. 9. Among the more pronounced changes in the ...",
-      "banner": "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1200&q=80"
-    },
-    {
-      "title": "IRCC invites 6,000 Canadian Experience Class candidates to apply for permanent residence",
-      "link": "https://www.cicnews.com/2026/12/ircc-invites-6000-canadian-experience-class-candidates-to-apply-for-permanent-residence-1283291.html",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#1d4ed8",
-      "published": "Wed, 09 Dec 2026 17:21:48 +0000",
-      "summary": "Immigration, Refugees and Citizenship Canada (IRCC) has issued more invitations to apply (ITA) for permanent residence (PR) through the Express Entry system. On Dec. 9, the immigration department issued 6,000 ITAs in a draw for Canadian Exp...",
-      "banner": "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1200&q=80"
     },
     {
       "title": "A second government of Canada report on campus antisemitism provides further evidence of urgency for action",
@@ -241,6 +221,26 @@
       "badge_color": "#4338ca",
       "published": "Sat, 27 Jan 2024 08:00:00 GMT",
       "summary": "Cap on international study permits sparks fear of rising tuition, program cuts, layoffs on campus CBC",
+      "banner": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "title": "Law schools in Canada: A complete list of schools, tuition, and admission requirements - Canadian Lawyer",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPMnFjWFl3am1MbEJWcTRpZkRacDhtRTY3RkR3Rjl5RHF1THVUelVhQzJqOS1iWTE5YVJvd3JCMHIwckVoR3BjSG5oVEY2MjY1MXdsQkp2ZndMSkNhVmZxTEZESDZJa0FUMXgzTkpQNEl2dWl1cThSdkc1cXkxYTJpeGkwX19WV1ZLaXlPbmItUzV5U1BRYThMZDA2Sk0xX2p6M3JnN043R2pkdF9SbmVhMHVKX1A2M19LdldlU05Bc1NjTElPZnRWYWNKTnFnbk8xNDZEMDREMEx2eXpTMG0zeEtZZkw?oc=5",
+      "source": "Canadian Higher-Ed Desk",
+      "category": "Universities & Admissions",
+      "badge_color": "#4338ca",
+      "published": "Wed, 06 Aug 2025 07:00:00 GMT",
+      "summary": "Law schools in Canada: A complete list of schools, tuition, and admission requirements Canadian Lawyer",
+      "banner": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "title": "Global classrooms: Changing patterns in postsecondary student flows between Canada and the United States - Statistique Canada",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdkdXeUhYZXVuUGF1VlBDZFVkazh0a1JuZ3puUkY1NVV6RmU5OTY4Z2dQVXhzeXFoeldGdEE5MkdwQ1pLVGt4UjVYMjh3QlIydDYtd2ZQeC1MTW9iUmk1V1NPd2xyS21BeWw1OWFkVVd3NlYyNU1jTzIweHR1WGg3aXFn?oc=5",
+      "source": "Canadian Higher-Ed Desk",
+      "category": "Universities & Admissions",
+      "badge_color": "#4338ca",
+      "published": "Wed, 22 Oct 2025 07:00:00 GMT",
+      "summary": "Global classrooms: Changing patterns in postsecondary student flows between Canada and the United States Statistique Canada",
       "banner": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80"
     }
   ]
