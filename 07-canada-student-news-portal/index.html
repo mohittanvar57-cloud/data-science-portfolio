@@ -498,7 +498,143 @@
     <a href="https://github.com/mohittanvar57-cloud/data-science-portfolio" target="_blank">github.com/mohittanvar57-cloud/data-science-portfolio</a>
   </footer>
 
-<script>
+<script> 
+// Crisp, self-contained Canadian Flag SVG fallback (never breaks or fails to load)
+const CANADIAN_FLAG_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480">
+  <rect width="960" height="480" fill="#ffffff"/>
+  <rect width="240" height="480" fill="#d80621"/>
+  <rect x="720" width="240" height="480" fill="#d80621"/>
+  <path fill="#d80621" d="M480 68l-28 54c-4 7-11 9-18 5l-25-14 19 98c4 17-8 24-21 12l-43-43-8 14c-3 5-9 7-15 5l-52-12 14 50c3 9 1 15-7 19l-18 9 86 70c5 4 7 10 5 16l-8 25 89-11c6-1 11 4 11 10l-3 82h16l-3-82c0-6 5-11 11-10l89 11-8-25c-2-6 0-12 5-16l86-70-18-9c-8-4-10-10-7-19l14-50-52 12c-6 2-12 0-15-5l-8-14-43 43c-13 12-25 5-21-12l19-98-25 14c-7 4-14 2-18-5z"/>
+</svg>
+`);
+
+let allArticles = [];
+let activeCategory = "ALL";
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr);
+  return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
+}
+
+function resolveImg(url) {
+  if (!url || !url.startsWith("http") || url.includes("canada.ca/etc/designs")) {
+    return CANADIAN_FLAG_SVG;
+  }
+  return url;
+}
+
+function openModal(index) {
+  const item = window._filteredArticles[index];
+  if (!item) return;
+  const img = document.getElementById("modalImg");
+  img.onerror = () => { img.onerror = null; img.src = CANADIAN_FLAG_SVG; };
+  img.src = resolveImg(item.banner);
+  const badge = document.getElementById("modalBadge");
+  badge.textContent = item.source;
+  badge.style.background = item.badge_color;
+  document.getElementById("modalTitle").textContent = item.title;
+  document.getElementById("modalText").textContent = item.full_brief || item.summary;
+  document.getElementById("modalLink").href = item.link;
+  document.getElementById("briefModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("briefModal").classList.remove("open");
+}
+
+function renderPortal() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = allArticles.filter(a => {
+    const matchCat = activeCategory === "ALL" || a.category === activeCategory;
+    const matchQuery = !query || (a.title + " " + a.summary + " " + (a.full_brief || "") + " " + a.source).toLowerCase().includes(query);
+    return matchCat && matchQuery;
+  });
+
+  window._filteredArticles = filtered;
+  document.getElementById("visibleCount").textContent = `${filtered.length} Articles`;
+
+  const heroEl = document.getElementById("heroContainer");
+  const gridEl = document.getElementById("newsGrid");
+
+  if (filtered.length === 0) {
+    heroEl.innerHTML = "";
+    gridEl.innerHTML = "<p>No bulletins match your current filter. Try resetting the search or category tab.</p>";
+    return;
+  }
+
+  const [featured, ...rest] = filtered;
+  heroEl.innerHTML = `
+    <article class="hero-card">
+      <div class="hero-img-wrap">
+        <span class="featured-tag">Featured Dispatch</span>
+        <img class="hero-img" src="${resolveImg(featured.banner)}" alt="${featured.source}" onerror="this.onerror=null;this.src=CANADIAN_FLAG_SVG" />
+      </div>
+      <div class="hero-body">
+        <div>
+          <span class="source-badge" style="background:${featured.badge_color}">${featured.source}</span>
+          <h1 class="hero-title">${featured.title}</h1>
+          <p class="hero-summary">${featured.full_brief || featured.summary}</p>
+        </div>
+        <div class="card-actions">
+          <span class="date-txt">Published ${formatDate(featured.published)}</span>
+          <div class="btn-group">
+            <button class="btn-brief" onclick="openModal(0)">Read Quick Brief</button>
+            <a class="read-link" href="${featured.link}" target="_blank" rel="noopener">Full Article &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+
+  gridEl.innerHTML = rest.map((item, idx) => `
+    <article class="news-card">
+      <div class="card-img-box">
+        <img class="card-banner" src="${resolveImg(item.banner)}" alt="${item.source}" onerror="this.onerror=null;this.src=CANADIAN_FLAG_SVG" />
+        <span class="card-cat-chip">${item.category}</span>
+      </div>
+      <div class="card-content">
+        <div>
+          <span class="source-badge" style="background:${item.badge_color}">${item.source}</span>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-desc">${item.summary}</p>
+        </div>
+        <div class="card-actions">
+          <span class="date-txt">${formatDate(item.published)}</span>
+          <div class="btn-group">
+            <button class="btn-brief" onclick="openModal(${idx + 1})">Quick Brief</button>
+            <a class="read-link" href="${item.link}" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.dataset.cat;
+    renderPortal();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", renderPortal);
+
+fetch("./news_data.json?v=" + Date.now())
+  .then(r => r.json())
+  .then(data => {
+    allArticles = data.articles || [];
+    document.getElementById("statArticles").textContent = allArticles.length;
+    document.getElementById("statSources").textContent = data.sources_count || 5;
+    document.getElementById("lastUpdated").textContent = `Last Synced: ${data.last_updated_utc}`;
+    renderPortal();
+  })
+  .catch(() => {
+    document.getElementById("lastUpdated").textContent = "Feed Offline — Run fetch_news.py to populate news_data.json";
+  });
+
 let allArticles = [];
 let activeCategory = "ALL";
 
