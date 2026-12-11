@@ -8,11 +8,11 @@ import yfinance as yf
 
 st.set_page_config(
     page_title="Real-Time Stock & Crypto Anomaly Detector",
-    page_icon="📈",
+    page_icon="",
     layout="wide",
 )
 
-st.title("📈 Real-Time Stock & Crypto Anomaly Detector")
+st.title(" Real-Time Stock & Crypto Anomaly Detector")
 st.markdown(
     "Live market time-series pipeline combining **Yahoo Finance API (`yfinance`)**, "
     "**Rolling Bollinger Z-Scores**, and **Unsupervised `IsolationForest` ML** to flag unusual price and volume shocks."
