@@ -499,10 +499,19 @@ const CANADIAN_FLAG_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURICompone
 </svg>
 `);
 
+const FALLBACK_BANNERS = [
+  CANADIAN_FLAG_SVG,
+  "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=80"
+];
+
 let allArticles = [];
 let activeCategory = "ALL";
 
-function sanitizeCopy(text, fallbackTitle) {
+function sanitizeCopy(text, fallbackTitle, sourceName) {
   if (!text) return fallbackTitle || "";
   let clean = text
     .replace(/document\.addEventListener\([\s\S]*?\}\);?/g, " ")
@@ -510,8 +519,20 @@ function sanitizeCopy(text, fallbackTitle) {
     .replace(/The PIE network About The PIE[\s\S]*?News Data\.\.\./gi, " ")
     .replace(/\s+/g, " ")
     .trim();
-  if (clean.length < 35 || clean.includes("querySelectorAll") || clean.startsWith("The PIE network About")) {
-    return fallbackTitle ? `${fallbackTitle} — Click "Read" to open the full publisher dispatch.` : "";
+
+  const normTitle = (fallbackTitle || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normClean = clean.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const isDuplicateTitle =
+    clean.length < 40 ||
+    clean.includes("querySelectorAll") ||
+    clean.startsWith("The PIE network About") ||
+    (normTitle && (normClean === normTitle || normTitle.startsWith(normClean.slice(0, 40)) || normClean.startsWith(normTitle.slice(0, 40))));
+
+  if (isDuplicateTitle) {
+    const pub = (fallbackTitle && fallbackTitle.includes(" - "))
+      ? fallbackTitle.split(" - ").pop()
+      : (sourceName || "Canadian Higher-Education Wire");
+    return `Verified policy and academic update reported by ${pub}. Click "Read" to open the full publisher dispatch.`;
   }
   return clean;
 }
@@ -521,9 +542,9 @@ function formatDate(dateStr) {
   return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
 }
 
-function resolveImg(url) {
-  if (!url || !url.startsWith("http") || url.includes("canada.ca/etc/designs")) {
-    return CANADIAN_FLAG_SVG;
+function resolveImg(url, idx = 0) {
+  if (!url || !url.startsWith("http") || url.includes("canada.ca/etc/designs") || url.includes("googleusercontent.com")) {
+    return FALLBACK_BANNERS[idx % FALLBACK_BANNERS.length];
   }
   return url;
 }
@@ -533,12 +554,12 @@ function openModal(index) {
   if (!item) return;
   const img = document.getElementById("modalImg");
   img.onerror = () => { img.onerror = null; img.src = CANADIAN_FLAG_SVG; };
-  img.src = resolveImg(item.banner);
+  img.src = resolveImg(item.banner, index);
   const badge = document.getElementById("modalBadge");
   badge.textContent = item.source;
   badge.style.background = item.badge_color;
   document.getElementById("modalTitle").textContent = item.title;
-  document.getElementById("modalText").textContent = sanitizeCopy(item.full_brief || item.summary, item.title);
+  document.getElementById("modalText").textContent = sanitizeCopy(item.full_brief || item.summary, item.title, item.source);
   document.getElementById("modalLink").href = item.link;
   document.getElementById("briefModal").classList.add("open");
 }
@@ -572,13 +593,13 @@ function renderPortal() {
     <article class="hero-card">
       <div class="hero-img-wrap">
         <span class="featured-tag">Featured Dispatch</span>
-        <img class="hero-img" src="${resolveImg(featured.banner)}" alt="${featured.source}" onerror="this.onerror=null;this.src=CANADIAN_FLAG_SVG" />
+        <img class="hero-img" src="${resolveImg(featured.banner, 0)}" alt="${featured.source}" onerror="this.onerror=null;this.src=CANADIAN_FLAG_SVG" />
       </div>
       <div class="hero-body">
         <div>
           <span class="source-badge" style="background:${featured.badge_color}">${featured.source}</span>
           <h1 class="hero-title">${featured.title}</h1>
-          <p class="hero-summary">${sanitizeCopy(featured.full_brief || featured.summary, featured.title)}</p>
+          <p class="hero-summary">${sanitizeCopy(featured.full_brief || featured.summary, featured.title, featured.source)}</p>
         </div>
         <div class="card-actions">
           <span class="date-txt">Published ${formatDate(featured.published)}</span>
@@ -594,14 +615,14 @@ function renderPortal() {
   gridEl.innerHTML = rest.map((item, idx) => `
     <article class="news-card">
       <div class="card-img-box">
-        <img class="card-banner" src="${resolveImg(item.banner)}" alt="${item.source}" onerror="this.onerror=null;this.src=CANADIAN_FLAG_SVG" />
+        <img class="card-banner" src="${resolveImg(item.banner, idx + 1)}" alt="${item.source}" onerror="this.onerror=null;this.src=CANADIAN_FLAG_SVG" />
         <span class="card-cat-chip">${item.category}</span>
       </div>
       <div class="card-content">
         <div>
           <span class="source-badge" style="background:${item.badge_color}">${item.source}</span>
           <h3 class="card-title">${item.title}</h3>
-          <p class="card-desc">${sanitizeCopy(item.summary, item.title)}</p>
+          <p class="card-desc">${sanitizeCopy(item.summary, item.title, item.source)}</p>
         </div>
         <div class="card-actions">
           <span class="date-txt">${formatDate(item.published)}</span>

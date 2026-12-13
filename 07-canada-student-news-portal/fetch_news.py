@@ -24,12 +24,12 @@ FEEDS = [
     {
         "source": "The PIE News Canada",
         "category": "Work & Careers",
-        "url": "https://thepienews.com/feed/",
+        "url": "https://news.google.com/rss/search?q=site:thepienews.com+Canada+international+students&hl=en-CA&gl=CA&ceid=CA:en",
         "badge_color": "#6d28d9",
-        "filter_canada": True,
+        "filter_canada": False,
     },
     {
-        "source": "IRCC & Canada Higher-Ed Wire",
+        "source": "IRCC & Study Permit Wire",
         "category": "Immigration & Visas",
         "url": "https://news.google.com/rss/search?q=IRCC+OR+%22study+permit%22+OR+%22PGWP%22+Canada+international+students&hl=en-CA&gl=CA&ceid=CA:en",
         "badge_color": "#1d4ed8",
@@ -67,11 +67,12 @@ def strip_tags(raw_html: str) -> str:
 
 
 def extract_article_details(url: str) -> tuple[str, str]:
-    if "news.google.com" in url:
-        return "", ""
     try:
         req = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=10) as resp:
+            final_url = resp.geturl()
+            if "news.google.com" in final_url:
+                return "", ""
             page = resp.read().decode("utf-8", errors="ignore")
 
         og_match = (
@@ -79,6 +80,8 @@ def extract_article_details(url: str) -> tuple[str, str]:
             or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', page, re.I)
         )
         banner = og_match.group(1).strip() if og_match else ""
+        if "googleusercontent.com" in banner or "gstatic.com" in banner:
+            banner = ""
 
         clean_page = re.sub(r"<(script|style|noscript|nav|header|footer)[^>]*>.*?</\1>", " ", page, flags=re.I | re.S)
         paragraphs = re.findall(r"<p[^>]*>(.*?)</p>", clean_page, flags=re.I | re.S)
@@ -112,17 +115,33 @@ def fetch_feed(feed: dict) -> list[dict]:
             title = strip_tags(item.findtext("title", ""))
             link = (item.findtext("link") or "").strip()
             pub_date = (item.findtext("pubDate") or "").strip()
-            summary = strip_tags(item.findtext("description", ""))
+            raw_desc = strip_tags(item.findtext("description", ""))
 
             if feed.get("filter_canada"):
-                haystack = f"{title} {summary}".lower()
+                haystack = f"{title} {raw_desc}".lower()
                 if not any(kw in haystack for kw in CANADA_KEYWORDS):
                     continue
 
-            if len(summary) < 30 or summary.lower() == title.lower():
-                summary = f"{title} — Verified higher-education and Canadian international student policy update from {feed['source']}."
-            elif len(summary) > 260:
-                summary = summary[:257].rsplit(" ", 1)[0] + "..."
+            # Detect if Google News just repeated the title inside <description>
+            norm_title = re.sub(r"[^a-z0-9]", "", title.lower())
+            norm_desc = re.sub(r"[^a-z0-9]", "", raw_desc.lower())
+            is_duplicate_title = (
+                len(raw_desc) < 45
+                or norm_desc == norm_title
+                or norm_title.startswith(norm_desc[:40])
+                or norm_desc.startswith(norm_title[:40])
+            )
+
+            if is_duplicate_title:
+                pub_source = title.rsplit(" - ", 1)[-1] if " - " in title else feed["source"]
+                summary = (
+                    f"Official {feed['category'].lower()} bulletin reported by {pub_source}. "
+                    f"Open Quick Brief or Read to review full policy impacts for international applicants in Canada."
+                )
+            elif len(raw_desc) > 260:
+                summary = raw_desc[:257].rsplit(" ", 1)[0] + "..."
+            else:
+                summary = raw_desc
 
             banner = ""
             for elem in item:
@@ -168,9 +187,9 @@ def main():
         og_img, full_brief = extract_article_details(art["link"])
         if og_img and og_img.startswith("http"):
             art["banner"] = og_img
-        if full_brief and len(full_brief) > len(art["summary"]):
+        if full_brief and len(full_brief) > 90:
             art["full_brief"] = full_brief
-            if "Verified higher-education" in art["summary"] or len(art["summary"]) < 80:
+            if "Open Quick Brief or Read" in art["summary"] or len(art["summary"]) < 80:
                 art["summary"] = (full_brief[:257].rsplit(" ", 1)[0] + "...") if len(full_brief) > 260 else full_brief
         return art
 
