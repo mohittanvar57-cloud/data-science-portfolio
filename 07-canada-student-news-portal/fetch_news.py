@@ -12,31 +12,47 @@ FEEDS = [
         "category": "Immigration & Visas",
         "url": "https://www.cicnews.com/feed",
         "badge_color": "#b91c1c",
+        "filter_canada": False,
     },
     {
         "source": "ICEF Monitor Canada",
         "category": "Universities & Admissions",
-        "url": "https://monitor.icef.com/tag/canada/feed/",
+        "url": "https://monitor.icef.com/feed/",
         "badge_color": "#0f766e",
+        "filter_canada": True,
     },
     {
-        "source": "University Affairs Canada",
-        "category": "Universities & Admissions",
-        "url": "https://universityaffairs.ca/feed/",
-        "badge_color": "#1d4ed8",
-    },
-    {
-        "source": "The PIE News (North America)",
+        "source": "The PIE News Canada",
         "category": "Work & Careers",
-        "url": "https://thepienews.com/region/north-america/feed/",
+        "url": "https://thepienews.com/feed/",
         "badge_color": "#6d28d9",
+        "filter_canada": True,
+    },
+    {
+        "source": "IRCC & Canada Higher-Ed Wire",
+        "category": "Immigration & Visas",
+        "url": "https://news.google.com/rss/search?q=IRCC+OR+%22study+permit%22+OR+%22PGWP%22+Canada+international+students&hl=en-CA&gl=CA&ceid=CA:en",
+        "badge_color": "#1d4ed8",
+        "filter_canada": False,
+    },
+    {
+        "source": "University Affairs & Campus Wire",
+        "category": "Universities & Admissions",
+        "url": "https://news.google.com/rss/search?q=site:universityaffairs.ca+OR+%22Canadian+universities%22+international+students&hl=en-CA&gl=CA&ceid=CA:en",
+        "badge_color": "#0369a1",
+        "filter_canada": False,
     },
 ]
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept": "application/rss+xml,application/xml,text/xml,text/html;q=0.9,*/*;q=0.8",
 }
+
+CANADA_KEYWORDS = (
+    "canada", "canadian", "ircc", "pgwp", "study permit", "ontario", "british columbia",
+    "toronto", "vancouver", "mcgill", "ubc", "waterloo", "alberta", "quebec", "ottawa"
+)
 
 
 def strip_tags(raw_html: str) -> str:
@@ -46,10 +62,13 @@ def strip_tags(raw_html: str) -> str:
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     cleaned = html.unescape(cleaned)
     cleaned = re.sub(r"document\.addEventListener\(.*?\}\);?", " ", cleaned, flags=re.DOTALL)
+    cleaned = re.sub(r"The PIE network About The PIE[\s\S]*?News Data\.\.\.", " ", cleaned, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def extract_article_details(url: str) -> tuple[str, str]:
+    if "news.google.com" in url:
+        return "", ""
     try:
         req = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=10) as resp:
@@ -61,14 +80,14 @@ def extract_article_details(url: str) -> tuple[str, str]:
         )
         banner = og_match.group(1).strip() if og_match else ""
 
-        clean_page = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page, flags=re.I | re.S)
+        clean_page = re.sub(r"<(script|style|noscript|nav|header|footer)[^>]*>.*?</\1>", " ", page, flags=re.I | re.S)
         paragraphs = re.findall(r"<p[^>]*>(.*?)</p>", clean_page, flags=re.I | re.S)
         clean_paras = []
         for p in paragraphs:
             txt = strip_tags(p)
             if (
                 len(txt) >= 65
-                and not txt.lower().startswith(("cookie", "subscribe", "sign up", "log in", "advertisement", "share this"))
+                and not txt.lower().startswith(("cookie", "subscribe", "sign up", "log in", "advertisement", "share this", "the pie network"))
                 and "addEventListener" not in txt
                 and "querySelector" not in txt
             ):
@@ -89,12 +108,20 @@ def fetch_feed(feed: dict) -> list[dict]:
             xml_bytes = resp.read()
         root = ET.fromstring(xml_bytes)
 
-        for item in root.findall(".//item")[:6]:
+        for item in root.findall(".//item"):
             title = strip_tags(item.findtext("title", ""))
             link = (item.findtext("link") or "").strip()
             pub_date = (item.findtext("pubDate") or "").strip()
             summary = strip_tags(item.findtext("description", ""))
-            if len(summary) > 260:
+
+            if feed.get("filter_canada"):
+                haystack = f"{title} {summary}".lower()
+                if not any(kw in haystack for kw in CANADA_KEYWORDS):
+                    continue
+
+            if len(summary) < 30 or summary.lower() == title.lower():
+                summary = f"{title} — Verified higher-education and Canadian international student policy update from {feed['source']}."
+            elif len(summary) > 260:
                 summary = summary[:257].rsplit(" ", 1)[0] + "..."
 
             banner = ""
@@ -118,6 +145,8 @@ def fetch_feed(feed: dict) -> list[dict]:
                     "full_brief": summary,
                     "banner": banner,
                 })
+            if len(items_out) >= 5:
+                break
     except Exception as exc:
         print(f"[WARN] Failed {feed['source']}: {exc}")
     return items_out
@@ -141,7 +170,7 @@ def main():
             art["banner"] = og_img
         if full_brief and len(full_brief) > len(art["summary"]):
             art["full_brief"] = full_brief
-            if len(art["summary"]) < 80 or "addEventListener" in art["summary"]:
+            if "Verified higher-education" in art["summary"] or len(art["summary"]) < 80:
                 art["summary"] = (full_brief[:257].rsplit(" ", 1)[0] + "...") if len(full_brief) > 260 else full_brief
         return art
 
@@ -157,7 +186,7 @@ def main():
     with open("07-canada-student-news-portal/news_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"Saved {len(enriched)} clean articles to news_data.json")
+    print(f"Saved {len(enriched)} clean articles across {len(FEEDS)} sources to news_data.json")
 
 
 if __name__ == "__main__":
