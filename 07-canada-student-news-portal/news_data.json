@@ -1,7 +1,29 @@
 {
-  "last_updated_utc": "2026-12-14 13:41 UTC",
+  "last_updated_utc": "2026-12-14 19:14 UTC",
   "sources_count": 5,
   "articles": [
+    {
+      "title": "British Columbia immigration selects 727 cream-of-the-crop candidates",
+      "link": "https://www.cicnews.com/2026/12/british-columbia-immigration-selects-727-cream-of-the-crop-candidates-1283548.html",
+      "published": "Mon, 14 Dec 2026 18:07:51 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "The British Columbia Provincial Nominee Program (BCPNP) has invited 727 foreign workers to take the next step toward Canadian permanent residence (PR). On Dec. 10, 2026, the BCPNP sent invitations to apply for provincial nomination to two cohorts:...",
+      "full_brief": "The British Columbia Provincial Nominee Program (BCPNP) has invited 727 foreign workers to take the next step toward Canadian permanent residence (PR). On Dec. 10, 2026, the BCPNP sent invitations to apply for provincial nomination to two cohorts: high-scoring candidates, and high-earning candidates with employment in skilled occupations. The BCPNP announced the selections through a same-day update to its official Invitations to Apply webpage .",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/BCPNP-DEC-10-DRAW.jpg"
+    },
+    {
+      "title": "Canada’s passport climbs to sixth in global ranking, three places ahead of the U.S.",
+      "link": "https://www.cicnews.com/2026/12/canadas-passport-climbs-to-sixth-in-global-ranking-three-places-ahead-of-the-u-s-1283542.html",
+      "published": "Mon, 14 Dec 2026 16:23:00 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "Canada’s passport has climbed from seventh to sixth in the Henley Passport Index. The ranking, run by London-based citizenship advisory firm Henley & Partners, has tracked passport strength for 20 years. Canadian passport holders can enter 183 destinations...",
+      "full_brief": "Canada’s passport has climbed from seventh to sixth in the Henley Passport Index. The ranking, run by London-based citizenship advisory firm Henley & Partners, has tracked passport strength for 20 years. Canadian passport holders can enter 183 destinations without getting a visa in advance. That puts Canada in a seven-way tie with Croatia, Hungary, Malaysia, Poland, Slovakia and Slovenia. The U.S. passport currently ranks ninth in Henley’s latest ranking.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/Flat-Canadian-Passport-on-Wooden-Table.jpg"
+    },
     {
       "title": "Ontario’s immigrant newspapers are free to search, and they could unlock your Canadian citizenship by descent claim",
       "link": "https://www.cicnews.com/2026/12/ontarios-immigrant-newspapers-are-free-to-search-and-they-could-unlock-your-canadian-citizenship-by-descent-claim-1283533.html",
@@ -36,28 +58,6 @@
       "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/iStock-1445698708-modified-8748dcaf-e119-4c93-bdac-61f71ad9fc6c.jpg"
     },
     {
-      "title": "Asylum claims down 58%, CBSA says",
-      "link": "https://www.cicnews.com/2026/12/asylum-claims-down-58-cbsa-says-1283492.html",
-      "published": "Thu, 10 Dec 2026 21:26:55 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "Asylum claims in Canada have fallen 58% in 2026 compared with the same period in 2025, according to figures released by the Canada Border Services Agency (CBSA) on Dec. 7, 2026. Across the nine provinces for which the CBSA reported data, the agency...",
-      "full_brief": "Asylum claims in Canada have fallen 58% in 2026 compared with the same period in 2025, according to figures released by the Canada Border Services Agency (CBSA) on Dec. 7, 2026. Across the nine provinces for which the CBSA reported data, the agency processed 13,471 asylum claims from Jan. 1 through to Nov. 15, 2026, down from 31,280 over the same period in 2025. The CBSA released the figures in a series of news releases highlighting the 2026 results for Canada's Border Plan, in which the agency noted that provincial declines reflect a general reduction in asylum claims nationally.",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/Asylum-claims-CBSA.jpg"
-    },
-    {
-      "title": "BREAKING: Quebec shuts door to PEQ immigration pathway",
-      "link": "https://www.cicnews.com/2026/12/quebec-shuts-door-to-peq-immigration-pathway-1283468.html",
-      "published": "Thu, 10 Dec 2026 16:53:31 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "Foreign nationals will have no further opportunities to pursue permanent residence through the Quebec Experience Program (PEQ, Programme de l’expérience québécoise). On Dec. 10, 2026, the Quebec government published a news release saying that no second...",
-      "full_brief": "Foreign nationals will have no further opportunities to pursue permanent residence through the Quebec Experience Program (PEQ, Programme de l'expérience québécoise). On Dec. 10, 2026, the Quebec government published a news release saying that no second intake period will be held to accept applications through the PEQ, according to statements made by Quebec’s immigration minister, Catherine Gentilcore. Gentilcore said that applications which have already been received through the PEQ will be processed over a period of several years, according to the news release .",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/PEQ-NO-SECOND-INTAKE.jpg"
-    },
-    {
       "title": "Australia: Most onshore study visa applicants now have to pay an additional AU$1,500",
       "link": "https://monitor.icef.com/2026/12/australia-most-onshore-study-visa-applicants-now-have-to-pay-an-additional-au1500/",
       "published": "Fri, 04 Dec 2026 02:20:57 +0000",
@@ -72,6 +72,17 @@
       "title": "International education must help deliver Canada’s new foreign policy, sector says - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaDNUd1hFTnNRdkVIQnFvUS1xOS1kZ2hmZzlJSnRpbnhabDBoOUoyS0xhakNmTkc1U1RuWC1HQUZqRzhjdHVRWE44MWdfd2prNFhRenRVT3pjQmEyQzFaV0xaeDctQjRqU0lCNTNtRFVDSnhWTUdBamlPalljMEh2RVF6dDhla3VZNl84RDdqUTZqV3VZUXBRczliaXpzMzlka1BsRzI2Zw?oc=5",
       "published": "Fri, 11 Dec 2026 11:09:16 GMT",
+      "source": "The PIE News Canada",
+      "category": "Work & Careers",
+      "badge_color": "#6d28d9",
+      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
+      "title": "Lakehead University English Language Centre set to close - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTXBYOC1uYW13N2toeDNxZGc5WWZxVWdqOUpDNnNZcHljV0RjbjhVVGh4OVdacHl0TlFDV19HTTdKd21COXM5TnY0Y0p6ZUViVExiY3BaY2R2eW5Ec29KbDQwZzA1SW5RTlpWenpRaEwyWDJPRVd3LXpveEpKcGNiMnVmSzM5aGc?oc=5",
+      "published": "Thu, 10 Dec 2026 12:09:14 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
@@ -105,17 +116,6 @@
       "title": "English providers at risk of collapse more than double to 73, NAO warns - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQTdlVktmVXVpM2otc24walpIRF9pZVFxWGRqLXBJQU8tVHlqT2Fob29tbkpJQVFoeWVDSVFYVzlmSy1jMndjWW1MSHBRdm9BbHhjcjkwUzlicmhSNWhXbXd4SGtFT1BLcXJWZEkwSXVpZE1PRXNoTHRwTzN2Y3d2X0VmVVlLc2xlQ2J6Zzd5bmMtX1RPc1pFaHRR?oc=5",
       "published": "Thu, 10 Dec 2026 09:38:51 GMT",
-      "source": "The PIE News Canada",
-      "category": "Work & Careers",
-      "badge_color": "#6d28d9",
-      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "banner": ""
-    },
-    {
-      "title": "Waikato eyes India’s first New Zealand university campus - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRmdKWl85YWJ0QThKZUlLQWV3YXZTZ2pOVldkVTlrTW1fVTdaZ3JCYjB2X2xaNHROWlpDcF9OWVdvZnVEOEZoZ1djT2dmaGtRY2dDTXFKaWVYdTJHY0NYSk9rZnJUblYzMHYwSU1fSWFvQTZtdmFZZWMzRk9aT0d0Rk4zaHlrZw?oc=5",
-      "published": "Fri, 11 Dec 2026 16:29:07 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
