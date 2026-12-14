@@ -1,6 +1,6 @@
 # Global Study & Visa File Assessment Portal
 
-**Live Portal URL:** [https://mohittanvar57-cloud.github.io/assessment/](https://mohittanvar57-cloud.github.io/assessment/)
+[![View Live Assessment Portal](https://img.shields.io/badge/VIEW_LIVE_ASSESSMENT_PORTAL-0b1f3a?style=for-the-badge&logo=github&logoColor=white&labelColor=555555)](https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/)
 
 A comprehensive, zero-backend international student and immigration file evaluation portal designed for assessing applicant eligibility across **Canada, USA, UK, Australia, Germany, Ireland, New Zealand, Schengen/Europe, UAE, Singapore**, and other global destinations.
 
@@ -26,7 +26,7 @@ A comprehensive, zero-backend international student and immigration file evaluat
 ## Folder Structure
 
 ```text
-assessment/
+08-global-file-assessment-portal/
 ├── index.html       # 6-section Global Study & Visa File Assessment form
 ├── thank-you.html   # Submission confirmation & navigation page
-└── README.md        # Portal overview, data schema & setup guide
+└── README.md        # Portal overview, data schema & live launch badge
