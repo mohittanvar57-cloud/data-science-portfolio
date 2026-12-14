@@ -10,7 +10,6 @@
   <style>
     :root {
       --bg: #070b14;
-      --surface: #0f172a;
       --card: rgba(30, 41, 59, 0.72);
       --input-bg: #090e1a;
       --border: rgba(148, 163, 184, 0.16);
@@ -40,7 +39,6 @@
       min-height: 100vh;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -91,7 +89,6 @@
     }
     .nav-links a:hover { color: var(--text); }
 
-    /* Hero */
     .hero {
       max-width: 1160px;
       margin: 0 auto;
@@ -132,7 +129,6 @@
       font-size: 0.98rem;
     }
 
-    /* Main Layout */
     .layout {
       max-width: 1160px;
       margin: 0 auto;
@@ -146,7 +142,6 @@
       .layout { grid-template-columns: 1fr; }
     }
 
-    /* Form Cards */
     form {
       display: flex;
       flex-direction: column;
@@ -232,7 +227,6 @@
     }
     textarea { min-height: 90px; resize: vertical; }
 
-    /* Document Checklist Pills */
     .doc-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -250,7 +244,7 @@
       font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s;
     }
     .doc-item:hover { border-color: rgba(56, 189, 248, 0.45); }
     .doc-item input {
@@ -260,7 +254,6 @@
       cursor: pointer;
     }
 
-    /* Sticky Summary Sidebar */
     .sidebar {
       position: sticky;
       top: 78px;
@@ -309,6 +302,14 @@
     .summary-row:last-of-type { border-bottom: none; }
     .summary-row span:first-child { color: var(--muted); }
     .summary-row span:last-child { font-weight: 600; text-align: right; color: var(--text); }
+    .file-id-pill {
+      font-family: monospace;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
 
     .nations-box {
       background: rgba(15, 23, 42, 0.65);
@@ -320,7 +321,6 @@
     }
     .nations-box strong { color: var(--text); display: block; margin-bottom: 6px; }
 
-    /* Submit Section */
     .submit-card {
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -367,7 +367,6 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -381,23 +380,22 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="badge-row">
       <span class="pill">All Nations Eligibility Evaluation</span>
-      <span class="pill">Study • Work • PR • Visitor</span>
+      <span class="pill">Auto File Tracking ID</span>
     </div>
     <h1>International Study &amp; Visa File Assessment</h1>
-    <p>Submit your complete academic transcripts, language scores, financial capacity, and passport profile for a comprehensive multi-country admission and visa eligibility evaluation.</p>
+    <p>Submit your complete academic transcripts, language scores, financial capacity, and passport profile. Upon submission, an individual File Reference Number will be generated for your evaluation record.</p>
   </section>
 
-  <!-- Two-Column Workspace -->
   <main class="layout">
     <form id="assessmentForm" action="https://api.web3forms.com/submit" method="POST">
-      <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with the free key from https://web3forms.com -->
+      <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your free key from https://web3forms.com -->
       <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
-      <input type="hidden" name="subject" value="New Global File Assessment Submission" />
+      <input type="hidden" id="hiddenSubject" name="subject" value="New Global File Assessment Submission" />
       <input type="hidden" name="from_name" value="Global File Assessment Portal" />
+      <input type="hidden" id="hiddenFileNo" name="File_Reference_No" value="" />
       <input type="checkbox" name="botcheck" style="display:none;" />
 
       <!-- Section 1 -->
@@ -474,17 +472,17 @@
             <label>Primary Destination <span class="req">*</span></label>
             <select id="inCountry" name="Primary_Country" required>
               <option value="" disabled selected>Select Country</option>
-              <option value="Canada">Canada</option>
-              <option value="United States (USA)">United States (USA)</option>
-              <option value="United Kingdom (UK)">United Kingdom (UK)</option>
-              <option value="Australia">Australia</option>
-              <option value="Germany">Germany</option>
-              <option value="Ireland">Ireland</option>
-              <option value="New Zealand">New Zealand</option>
-              <option value="Schengen / Europe">Schengen / Europe (France, Italy, Netherlands, etc.)</option>
-              <option value="UAE / Dubai">UAE / Dubai</option>
-              <option value="Singapore / Japan / South Korea">Singapore / Japan / South Korea</option>
-              <option value="Other Nation">Other Nation (Mention in Notes)</option>
+              <option value="Canada" data-code="CA">Canada</option>
+              <option value="United States (USA)" data-code="US">United States (USA)</option>
+              <option value="United Kingdom (UK)" data-code="UK">United Kingdom (UK)</option>
+              <option value="Australia" data-code="AU">Australia</option>
+              <option value="Germany" data-code="DE">Germany</option>
+              <option value="Ireland" data-code="IE">Ireland</option>
+              <option value="New Zealand" data-code="NZ">New Zealand</option>
+              <option value="Schengen / Europe" data-code="EU">Schengen / Europe (France, Italy, Netherlands, etc.)</option>
+              <option value="UAE / Dubai" data-code="AE">UAE / Dubai</option>
+              <option value="Singapore / Japan / South Korea" data-code="AP">Singapore / Japan / South Korea</option>
+              <option value="Other Nation" data-code="GL">Other Nation (Mention in Notes)</option>
             </select>
           </div>
           <div class="field">
@@ -695,7 +693,7 @@
           <input type="checkbox" name="Declaration" value="Confirmed" required />
           <span>I confirm that the academic, financial, and personal details entered above are accurate for global file assessment and authorize follow-up via Email or WhatsApp.</span>
         </label>
-        <button type="submit" id="submitBtn" class="btn-submit">Submit Complete File for Assessment</button>
+        <button type="submit" id="submitBtn" class="btn-submit">Generate File No. &amp; Submit Assessment</button>
         <div id="formStatus"></div>
       </div>
     </form>
@@ -706,6 +704,10 @@
         <div class="summary-title">
           <span>Live File Preview</span>
           <span class="live-dot">ACTIVE</span>
+        </div>
+        <div class="summary-row">
+          <span>File No.</span>
+          <span><code class="file-id-pill" id="outFileNo">Auto-assigned</code></span>
         </div>
         <div class="summary-row">
           <span>Applicant</span>
@@ -741,6 +743,26 @@
   </main>
 
   <script>
+    // Generate a unique individual File Number (e.g., GFA-2026-CA-4829)
+    const randomDigits = Math.floor(1000 + Math.random() * 9000);
+    const yearStr = new Date().getFullYear();
+
+    function buildFileNo() {
+      const countrySel = document.getElementById('inCountry');
+      const selectedOpt = countrySel.options[countrySel.selectedIndex];
+      const code = (selectedOpt && selectedOpt.dataset.code) ? selectedOpt.dataset.code : 'GL';
+      return `GFA-${yearStr}-${code}-${randomDigits}`;
+    }
+
+    function syncFileNo() {
+      const fileNo = buildFileNo();
+      document.getElementById('outFileNo').textContent = fileNo;
+      document.getElementById('hiddenFileNo').value = fileNo;
+      return fileNo;
+    }
+
+    syncFileNo();
+
     // Live Sidebar Sync
     const bindText = (inputId, outputId, fallback) => {
       const el = document.getElementById(inputId);
@@ -748,6 +770,7 @@
       if (!el || !out) return;
       el.addEventListener('input', () => {
         out.textContent = el.value.trim() || fallback;
+        if (inputId === 'inCountry') syncFileNo();
       });
     };
     bindText('inName', 'outName', '—');
@@ -757,21 +780,28 @@
     bindText('inTest', 'outTest', 'IELTS Academic');
     bindText('inBudget', 'outBudget', 'Under ₹10 Lakhs');
 
-    // AJAX Submission with Instant Feedback & Redirect
+    // AJAX Submission with File Reference No.
     const form = document.getElementById('assessmentForm');
     const submitBtn = document.getElementById('submitBtn');
     const statusBox = document.getElementById('formStatus');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const assignedFileNo = syncFileNo();
+      const applicantName = document.getElementById('inName').value.trim();
+      const targetCountry = document.getElementById('inCountry').value;
+
+      // Put File No. & Applicant Name right in the email subject line
+      document.getElementById('hiddenSubject').value =
+        `[${assignedFileNo}] New File Assessment — ${applicantName} (${targetCountry})`;
+
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Transmitting File to Evaluation Desk...';
+      submitBtn.textContent = `Assigning ${assignedFileNo} & Transmitting...`;
       statusBox.style.display = 'block';
       statusBox.style.color = '#38bdf8';
-      statusBox.textContent = 'Encrypting and sending your assessment profile...';
+      statusBox.textContent = 'Generating file reference and sending profile to evaluation desk...';
 
       const formData = new FormData(form);
-      // Combine multiple checked documents into a single clean line
       const docs = formData.getAll('Documents_Ready');
       formData.delete('Documents_Ready');
       formData.append('Documents_Ready', docs.length ? docs.join(', ') : 'None checked');
@@ -785,14 +815,19 @@
 
         if (data.success) {
           statusBox.style.color = '#10b981';
-          statusBox.textContent = 'File submitted successfully! Redirecting to confirmation...';
-          window.location.href = 'https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/thank-you.html';
+          statusBox.textContent = `File ${assignedFileNo} registered! Opening confirmation...`;
+          const params = new URLSearchParams({
+            ref: assignedFileNo,
+            name: applicantName,
+            country: targetCountry
+          });
+          window.location.href = `https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/thank-you.html?${params.toString()}`;
         } else {
           throw new Error(data.message || 'Submission failed');
         }
       } catch (err) {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Complete File for Assessment';
+        submitBtn.textContent = 'Generate File No. & Submit Assessment';
         statusBox.style.color = '#f59e0b';
         statusBox.textContent = 'Please make sure your Web3Forms Access Key is added in index.html, then try again.';
       }
