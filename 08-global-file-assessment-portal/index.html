@@ -3,239 +3,477 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global File Assessment Portal | International Study &amp; Visa Evaluation</title>
+  <title>Global Study &amp; Visa File Assessment Portal | Official Evaluation Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --border: #334155;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: rgba(30, 41, 59, 0.72);
+      --input-bg: #090e1a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-focus: #38bdf8;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #10b981;
+      --warning: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body {
-      background: radial-gradient(circle at top right, #1e1b4b, var(--bg) 60%);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 28px 16px 60px;
-    }
-    .wrapper { max-width: 860px; margin: 0 auto; }
-    header.hero {
-      text-align: center;
-      margin-bottom: 28px;
-      padding: 28px 20px;
-      background: rgba(30, 41, 59, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-    .pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    header.hero h1 { font-size: 1.85rem; margin-bottom: 8px; }
-    header.hero p { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 0.96rem; }
 
-    form { display: flex; flex-direction: column; gap: 22px; }
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    .section-title {
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(129, 140, 248, 0.14) 0px, transparent 50%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
     }
-    .section-num {
-      background: var(--accent);
-      color: #0b1120;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b14;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 24px 28px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 800;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* Form Cards */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b14;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+    .step-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media (max-width: 720px) {
+    @media (max-width: 680px) {
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
-    .field { margin-bottom: 14px; }
-    .field:last-child { margin-bottom: 0; }
-    label { display: block; font-size: 0.84rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 0.94rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 85px; resize: vertical; }
 
-    .checkbox-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
-      margin-top: 6px;
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
     }
-    .check-item {
+    .req { color: var(--accent); }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+
+    /* Document Checklist Pills */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .doc-item {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: #0f172a;
+      gap: 10px;
+      background: var(--input-bg);
       border: 1px solid var(--border);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.86rem;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .doc-item:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .doc-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
       cursor: pointer;
     }
-    .check-item input { width: 16px; height: 16px; accent-color: var(--accent); }
 
-    .submit-box {
+    /* Sticky Summary Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .summary-card {
       background: var(--card);
-      border: 1px solid var(--accent);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .summary-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--success);
+      font-weight: 700;
+    }
+    .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+    .summary-row:last-of-type { border-bottom: none; }
+    .summary-row span:first-child { color: var(--muted); }
+    .summary-row span:last-child { font-weight: 600; text-align: right; color: var(--text); }
+
+    .nations-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
-      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .nations-box strong { color: var(--text); display: block; margin-bottom: 6px; }
+
+    /* Submit Section */
+    .submit-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 26px;
     }
     .consent {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      text-align: left;
-      font-size: 0.85rem;
+      gap: 12px;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-bottom: 18px;
+      cursor: pointer;
     }
-    .consent input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); }
-    button.btn-submit {
+    .consent input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+    }
+    .btn-submit {
       width: 100%;
-      padding: 15px;
+      padding: 15px 20px;
       border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, var(--accent), #60a5fa);
-      color: #0b1120;
-      font-size: 1.05rem;
+      border-radius: 11px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #070b14;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-      letter-spacing: 0.3px;
-      transition: opacity 0.2s;
+      transition: transform 0.15s, opacity 0.2s;
     }
-    button.btn-submit:hover { opacity: 0.92; }
-    .sub-note { font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
+    .btn-submit:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    #formStatus {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <header class="hero">
-      <span class="pill">All Nations File Evaluation</span>
-      <h1>Global Study &amp; Visa File Assessment</h1>
-      <p>Complete your academic, language, financial, and passport profile below for an international eligibility evaluation across Canada, USA, UK, Australia, Germany, Europe &amp; global destinations.</p>
-    </header>
 
-    <form action="https://formsubmit.co/mohittanvar57@gmail.com" method="POST">
-      <!-- FormSubmit Configuration -->
-      <input type="hidden" name="_subject" value="New Global Abroad File Assessment Submission" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_next" value="https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/thank-you.html" />
-      <input type="text" name="_honey" style="display:none" />
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">GF</div>
+        <span>Global File Assessment Desk</span>
+      </div>
+      <nav class="nav-links">
+        <a href="https://mohittanvar57-cloud.github.io/">Portfolio</a>
+        <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/07-canada-student-news-portal/">IRCC News</a>
+      </nav>
+    </div>
+  </header>
 
-      <!-- 1. PERSONAL & PASSPORT DETAILS -->
-      <div class="section-card">
-        <div class="section-title"><span class="section-num">1</span> Personal &amp; Passport Details</div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge-row">
+      <span class="pill">All Nations Eligibility Evaluation</span>
+      <span class="pill">Study • Work • PR • Visitor</span>
+    </div>
+    <h1>International Study &amp; Visa File Assessment</h1>
+    <p>Submit your complete academic transcripts, language scores, financial capacity, and passport profile for a comprehensive multi-country admission and visa eligibility evaluation.</p>
+  </section>
+
+  <!-- Two-Column Workspace -->
+  <main class="layout">
+    <form id="assessmentForm" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with the free key from https://web3forms.com -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="subject" value="New Global File Assessment Submission" />
+      <input type="hidden" name="from_name" value="Global File Assessment Portal" />
+      <input type="checkbox" name="botcheck" style="display:none;" />
+
+      <!-- Section 1 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-badge">1</span> Personal &amp; Passport Identity</div>
+          <span class="step-tag">Required</span>
+        </div>
         <div class="grid-3">
           <div class="field">
-            <label>Full Name (As per Passport) *</label>
-            <input type="text" name="Full Name" placeholder="First Middle Last" required />
+            <label>Full Name (As per Passport) <span class="req">*</span></label>
+            <input type="text" id="inName" name="Full_Name" placeholder="First Middle Last" required />
           </div>
           <div class="field">
-            <label>Date of Birth *</label>
-            <input type="date" name="Date of Birth" required />
+            <label>Date of Birth <span class="req">*</span></label>
+            <input type="date" name="Date_of_Birth" required />
           </div>
           <div class="field">
-            <label>Gender *</label>
+            <label>Gender <span class="req">*</span></label>
             <select name="Gender" required>
-              <option value="" disabled selected>Select</option>
+              <option value="" disabled selected>Select Gender</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
               <option value="Other">Other</option>
             </select>
           </div>
         </div>
-
         <div class="grid-3">
           <div class="field">
-            <label>Email Address *</label>
+            <label>Email Address <span class="req">*</span></label>
             <input type="email" name="email" placeholder="applicant@email.com" required />
           </div>
           <div class="field">
-            <label>WhatsApp / Mobile Number *</label>
-            <input type="tel" name="Phone / WhatsApp" placeholder="+91-9876543210" required />
+            <label>WhatsApp / Mobile Number <span class="req">*</span></label>
+            <input type="tel" name="Phone_WhatsApp" placeholder="+91 98765 43210" required />
           </div>
           <div class="field">
-            <label>Marital Status *</label>
-            <select name="Marital Status" required>
+            <label>Marital / Dependent Status <span class="req">*</span></label>
+            <select name="Marital_Status" required>
               <option value="Single">Single / Unmarried</option>
               <option value="Married (Applying Alone)">Married (Applying Alone)</option>
               <option value="Married (With Spouse / Dependents)">Married (With Spouse / Dependents)</option>
             </select>
           </div>
         </div>
-
         <div class="grid-3">
           <div class="field">
-            <label>Current City, State &amp; Country *</label>
-            <input type="text" name="Current Location" placeholder="e.g. Gurugram, Haryana, India" required />
+            <label>Current City, State &amp; Country <span class="req">*</span></label>
+            <input type="text" name="Current_Location" placeholder="e.g. Gurugram, Haryana, India" required />
           </div>
           <div class="field">
-            <label>Passport Status *</label>
-            <select name="Passport Status" required>
+            <label>Passport Status <span class="req">*</span></label>
+            <select name="Passport_Status" required>
               <option value="Valid Passport Available">Valid Passport Available</option>
-              <option value="Applied / Renewal in Progress">Applied / Renewal in Progress</option>
+              <option value="Applied / Renewal in Process">Applied / Renewal in Process</option>
               <option value="Not Applied Yet">Not Applied Yet</option>
             </select>
           </div>
           <div class="field">
-            <label>Passport Number &amp; Expiry Date</label>
-            <input type="text" name="Passport Details" placeholder="e.g. Z1234567 (Exp: 2033)" />
+            <label>Passport Number &amp; Expiry Year</label>
+            <input type="text" name="Passport_Details" placeholder="e.g. Z1234567 (Exp: 2034)" />
           </div>
         </div>
       </div>
 
-      <!-- 2. DESTINATION & VISA CATEGORY -->
-      <div class="section-card">
-        <div class="section-title"><span class="section-num">2</span> Destination &amp; Application Preferences</div>
+      <!-- Section 2 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-badge">2</span> Target Country &amp; Visa Category</div>
+          <span class="step-tag">All Nations</span>
+        </div>
         <div class="grid-3">
           <div class="field">
-            <label>Primary Target Country *</label>
-            <select name="Primary Destination" required>
-              <option value="" disabled selected>Choose Country</option>
+            <label>Primary Destination <span class="req">*</span></label>
+            <select id="inCountry" name="Primary_Country" required>
+              <option value="" disabled selected>Select Country</option>
               <option value="Canada">Canada</option>
               <option value="United States (USA)">United States (USA)</option>
               <option value="United Kingdom (UK)">United Kingdom (UK)</option>
@@ -246,16 +484,16 @@
               <option value="Schengen / Europe">Schengen / Europe (France, Italy, Netherlands, etc.)</option>
               <option value="UAE / Dubai">UAE / Dubai</option>
               <option value="Singapore / Japan / South Korea">Singapore / Japan / South Korea</option>
-              <option value="Other Nation">Other Nation (Specify below)</option>
+              <option value="Other Nation">Other Nation (Mention in Notes)</option>
             </select>
           </div>
           <div class="field">
-            <label>Secondary / Backup Countries</label>
-            <input type="text" name="Backup Countries" placeholder="e.g. UK, Germany, Australia" />
+            <label>Backup / Secondary Countries</label>
+            <input type="text" name="Backup_Countries" placeholder="e.g. UK, Germany, Ireland" />
           </div>
           <div class="field">
-            <label>Visa / File Category *</label>
-            <select name="Visa Category" required>
+            <label>Visa / File Category <span class="req">*</span></label>
+            <select id="inVisa" name="Visa_Category" required>
               <option value="Student Visa / Study Permit">Student Visa / Study Permit</option>
               <option value="Work Permit / Skilled Worker">Work Permit / Skilled Worker</option>
               <option value="Permanent Residency (PR)">Permanent Residency (PR / Express Entry)</option>
@@ -264,79 +502,82 @@
             </select>
           </div>
         </div>
-
         <div class="grid-3">
           <div class="field">
-            <label>Target Level of Study / Role *</label>
-            <select name="Program Level" required>
+            <label>Program / Application Level <span class="req">*</span></label>
+            <select name="Program_Level" required>
               <option value="Undergraduate / Bachelor's / Diploma">Undergraduate / Bachelor's / Diploma</option>
               <option value="Postgraduate / Master's / PG Diploma">Postgraduate / Master's / PG Diploma</option>
-              <option value="PhD / Research">PhD / Research</option>
-              <option value="Language / Foundation Pathway">Language / Foundation Pathway</option>
-              <option value="Non-Study (Work / PR / Visitor)">Non-Study (Work / PR / Visitor)</option>
+              <option value="PhD / Doctoral Research">PhD / Doctoral Research</option>
+              <option value="Foundation / Language Pathway">Foundation / Language Pathway</option>
+              <option value="Work / PR / Visitor">Non-Study (Work / PR / Visitor)</option>
             </select>
           </div>
           <div class="field">
-            <label>Preferred Course / Specialization *</label>
-            <input type="text" name="Preferred Course / Field" placeholder="e.g. Data Science, Computer Science, MBA" required />
+            <label>Preferred Course / Occupation <span class="req">*</span></label>
+            <input type="text" name="Preferred_Course_Role" placeholder="e.g. Data Science, Computer Science, MBA" required />
           </div>
           <div class="field">
-            <label>Target Intake / Travel Month *</label>
-            <input type="text" name="Target Intake" placeholder="e.g. September 2027 / January 2027" required />
+            <label>Target Intake / Travel Month <span class="req">*</span></label>
+            <input type="text" id="inIntake" name="Target_Intake" placeholder="e.g. September 2027" required />
           </div>
         </div>
       </div>
 
-      <!-- 3. COMPLETE ACADEMIC RECORD -->
-      <div class="section-card">
-        <div class="section-title"><span class="section-num">3</span> Complete Academic History</div>
+      <!-- Section 3 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-badge">3</span> Complete Academic History</div>
+          <span class="step-tag">Grades &amp; Backlogs</span>
+        </div>
         <div class="grid-3">
           <div class="field">
-            <label>Class 10th (Board, Year &amp; %/CGPA) *</label>
-            <input type="text" name="Class 10th Record" placeholder="e.g. CBSE, 2023, 84%" required />
+            <label>Class 10th (Board, Year &amp; %) <span class="req">*</span></label>
+            <input type="text" name="Class_10th" placeholder="e.g. CBSE, 2023, 85%" required />
           </div>
           <div class="field">
-            <label>Class 12th (Board, Stream, Year &amp; %) *</label>
-            <input type="text" name="Class 12th Record" placeholder="e.g. CBSE Non-Med, 2025, 78%" required />
+            <label>Class 12th (Board, Stream, Year &amp; %) <span class="req">*</span></label>
+            <input type="text" name="Class_12th" placeholder="e.g. CBSE Non-Med, 2025, 79%" required />
           </div>
           <div class="field">
-            <label>Medium of Instruction (MOI) *</label>
-            <select name="Medium of Instruction" required>
+            <label>Medium of Instruction (MOI) <span class="req">*</span></label>
+            <select name="Medium_of_Instruction" required>
               <option value="English">English</option>
               <option value="Hindi / Regional Language">Hindi / Regional Language</option>
               <option value="Bilingual">Bilingual</option>
             </select>
           </div>
         </div>
-
         <div class="grid-3">
           <div class="field">
-            <label>Bachelor's / Diploma Degree (If applicable)</label>
-            <input type="text" name="Bachelor Degree" placeholder="e.g. B.Tech CSE, MDU, 2025, 7.8 CGPA" />
+            <label>Bachelor's / Diploma Degree</label>
+            <input type="text" name="Bachelor_Degree" placeholder="e.g. B.Tech CSE, 2025, 7.8 CGPA" />
           </div>
           <div class="field">
             <label>Master's / Additional Certification</label>
-            <input type="text" name="Master / Certification" placeholder="e.g. IIT Madras Data Science Cert" />
+            <input type="text" name="Master_Certification" placeholder="e.g. IIT Madras Data Science Cert" />
           </div>
           <div class="field">
             <label>Total Backlogs / Re-appears</label>
-            <input type="text" name="Backlogs / Repeats" placeholder="e.g. 0 (None) or 2 Cleared" value="0" />
+            <input type="text" name="Backlogs" value="0" placeholder="e.g. 0 or 2 Cleared" />
           </div>
         </div>
-
         <div class="field">
           <label>Study / Career Gap Details (If any gap after last qualification)</label>
-          <input type="text" name="Gap Explanation" placeholder="e.g. No Gap / 1 Year (IELTS & Entrance Exam Preparation)" />
+          <input type="text" name="Gap_Details" placeholder="e.g. No Gap / 1 Year (IELTS & Entrance Exam Preparation)" />
         </div>
       </div>
 
-      <!-- 4. LANGUAGE & STANDARDIZED TESTS -->
-      <div class="section-card">
-        <div class="section-title"><span class="section-num">4</span> English Proficiency &amp; Standardized Tests</div>
+      <!-- Section 4 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-badge">4</span> English Proficiency &amp; Standardized Tests</div>
+          <span class="step-tag">IELTS / PTE / GRE</span>
+        </div>
         <div class="grid-3">
           <div class="field">
-            <label>English Test Taken / Planned *</label>
-            <select name="English Test Type" required>
+            <label>English Test Taken / Planned <span class="req">*</span></label>
+            <select id="inTest" name="English_Test" required>
               <option value="IELTS Academic">IELTS Academic</option>
               <option value="IELTS General">IELTS General</option>
               <option value="PTE Academic">PTE Academic</option>
@@ -347,46 +588,48 @@
             </select>
           </div>
           <div class="field">
-            <label>Overall Score &amp; Test Date</label>
-            <input type="text" name="Overall Language Score" placeholder="e.g. 7.0 Bands (Valid till 2028) or Booked" />
+            <label>Overall Score &amp; Validity Date</label>
+            <input type="text" name="Overall_Score" placeholder="e.g. 7.0 Bands (Valid till 2028)" />
           </div>
           <div class="field">
-            <label>GRE / GMAT / SAT / ACT / APS Score</label>
-            <input type="text" name="Standardized Test Scores" placeholder="e.g. SAT 1380 / GRE 315 / German APS Done / NA" />
+            <label>GRE / GMAT / SAT / ACT / German APS</label>
+            <input type="text" name="Standardized_Tests" placeholder="e.g. SAT 1380 / German APS Done / NA" />
           </div>
         </div>
-
         <div class="grid-4">
           <div class="field">
-            <label>Listening Score</label>
-            <input type="text" name="Listening Score" placeholder="e.g. 7.5" />
+            <label>Listening</label>
+            <input type="text" name="Listening" placeholder="e.g. 7.5" />
           </div>
           <div class="field">
-            <label>Reading Score</label>
-            <input type="text" name="Reading Score" placeholder="e.g. 7.0" />
+            <label>Reading</label>
+            <input type="text" name="Reading" placeholder="e.g. 7.0" />
           </div>
           <div class="field">
-            <label>Writing Score</label>
-            <input type="text" name="Writing Score" placeholder="e.g. 6.5" />
+            <label>Writing</label>
+            <input type="text" name="Writing" placeholder="e.g. 6.5" />
           </div>
           <div class="field">
-            <label>Speaking Score</label>
-            <input type="text" name="Speaking Score" placeholder="e.g. 7.0" />
+            <label>Speaking</label>
+            <input type="text" name="Speaking" placeholder="e.g. 7.0" />
           </div>
         </div>
       </div>
 
-      <!-- 5. WORK EXPERIENCE, FINANCES & DOCUMENTS -->
-      <div class="section-card">
-        <div class="section-title"><span class="section-num">5</span> Work Experience, Financial Capacity &amp; Documents</div>
+      <!-- Section 5 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-badge">5</span> Work Experience, Funds &amp; Documents</div>
+          <span class="step-tag">Financials</span>
+        </div>
         <div class="grid-3">
           <div class="field">
-            <label>Total Full-Time Work Experience</label>
-            <input type="text" name="Work Experience" placeholder="e.g. Fresher / 2.5 Years as Data Analyst" />
+            <label>Full-Time Work Experience</label>
+            <input type="text" name="Work_Experience" placeholder="e.g. Fresher / 2 Years Data Analyst" />
           </div>
           <div class="field">
-            <label>Estimated Annual Budget (Tuition + Living) *</label>
-            <select name="Annual Budget" required>
+            <label>Estimated Annual Budget <span class="req">*</span></label>
+            <select id="inBudget" name="Annual_Budget" required>
               <option value="Under ₹10 Lakhs (Germany/Public Univ)">Under ₹10 Lakhs (Germany/Public Univ)</option>
               <option value="₹10 Lakhs – ₹18 Lakhs">₹10 Lakhs – ₹18 Lakhs</option>
               <option value="₹18 Lakhs – ₹30 Lakhs">₹18 Lakhs – ₹30 Lakhs</option>
@@ -395,66 +638,165 @@
             </select>
           </div>
           <div class="field">
-            <label>Primary Source of Funds *</label>
-            <select name="Funding Source" required>
+            <label>Primary Source of Funds <span class="req">*</span></label>
+            <select name="Funding_Source" required>
               <option value="Parents / Family Savings & Income">Parents / Family Savings &amp; Income</option>
               <option value="Education Loan (Bank / NBFC)">Education Loan (Bank / NBFC)</option>
               <option value="Loan + Family Savings Mix">Loan + Family Savings Mix</option>
               <option value="GIC / Blocked Account Ready">GIC / Blocked Account Ready</option>
-              <option value="Government / University Scholarship">Government / University Scholarship</option>
+              <option value="Scholarship / Sponsor">Scholarship / Sponsor</option>
             </select>
           </div>
         </div>
-
         <div class="field">
-          <label>Documents Currently Ready (Check all that apply)</label>
-          <div class="checkbox-grid">
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="Valid Passport" /> Valid Passport</label>
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="10th & 12th Marksheets" /> 10th &amp; 12th Marksheets</label>
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="Degree / Transcripts" /> Degree / Transcripts</label>
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="English Scorecard" /> IELTS / PTE Scorecard</label>
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="Updated CV / Resume" /> Updated CV / Resume</label>
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="SOP / LORs" /> SOP &amp; LORs</label>
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="Bank Statements / ITR" /> Bank Statements / ITR</label>
-            <label class="check-item"><input type="checkbox" name="Documents Ready[]" value="Experience / Salary Slips" /> Work / Salary Slips</label>
+          <label>Documents Ready (Check all available)</label>
+          <div class="doc-grid">
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="Valid Passport" /> Valid Passport</label>
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="10th & 12th Marksheets" /> 10th &amp; 12th Marksheets</label>
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="Degree / Transcripts" /> Degree / Transcripts</label>
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="IELTS / PTE Scorecard" /> IELTS / PTE Scorecard</label>
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="Updated CV / Resume" /> Updated CV / Resume</label>
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="SOP & LORs" /> SOP &amp; LORs</label>
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="Bank Statements / ITR" /> Bank Statements / ITR</label>
+            <label class="doc-item"><input type="checkbox" name="Documents_Ready" value="Work / Salary Slips" /> Work / Salary Slips</label>
           </div>
         </div>
       </div>
 
-      <!-- 6. VISA HISTORY & ADDITIONAL NOTES -->
-      <div class="section-card">
-        <div class="section-title"><span class="section-num">6</span> Immigration History &amp; Case Notes</div>
+      <!-- Section 6 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-badge">6</span> Immigration History &amp; Case Notes</div>
+          <span class="step-tag">Background</span>
+        </div>
         <div class="grid-2">
           <div class="field">
-            <label>Previous Visa Refusals / Rejections (Any Country)? *</label>
-            <select name="Previous Visa Refusal" required>
+            <label>Previous Visa Refusals (Any Country)? <span class="req">*</span></label>
+            <select name="Previous_Refusals" required>
               <option value="No - Never Refused">No — Never Refused</option>
-              <option value="Yes - 1 Refusal (Specify below)">Yes — 1 Refusal (Specify below)</option>
-              <option value="Yes - Multiple Refusals (Specify below)">Yes — Multiple Refusals (Specify below)</option>
+              <option value="Yes - 1 Refusal">Yes — 1 Refusal (Explain below)</option>
+              <option value="Yes - Multiple Refusals">Yes — Multiple Refusals (Explain below)</option>
             </select>
           </div>
           <div class="field">
             <label>International Travel History (Last 10 Years)</label>
-            <input type="text" name="Travel History" placeholder="e.g. None / Visited UAE, Singapore, UK" />
+            <input type="text" name="Travel_History" placeholder="e.g. None / Visited UAE, Singapore, UK" />
           </div>
         </div>
-
         <div class="field">
           <label>Refusal Details / Preferred Universities / Special Case Notes</label>
-          <textarea name="Case Notes" placeholder="Mention any past refusal reasons, preferred universities/cities, medical/police clearance status, or specific questions..."></textarea>
+          <textarea name="Case_Notes" placeholder="Mention past refusal reasons, preferred universities/cities, medical/PCC status, or specific questions..."></textarea>
         </div>
       </div>
 
-      <!-- SUBMIT -->
-      <div class="submit-box">
+      <!-- Submit Card -->
+      <div class="submit-card">
         <label class="consent">
-          <input type="checkbox" name="Applicant Declaration" value="Confirmed" required />
-          <span>I confirm that the academic, financial, and personal details provided above are accurate for international file assessment and authorize follow-up via Email or WhatsApp.</span>
+          <input type="checkbox" name="Declaration" value="Confirmed" required />
+          <span>I confirm that the academic, financial, and personal details entered above are accurate for global file assessment and authorize follow-up via Email or WhatsApp.</span>
         </label>
-        <button type="submit" class="btn-submit">Submit Complete File for Assessment</button>
-        <p class="sub-note">All submitted assessment profiles are securely transmitted directly to our evaluation desk.</p>
+        <button type="submit" id="submitBtn" class="btn-submit">Submit Complete File for Assessment</button>
+        <div id="formStatus"></div>
       </div>
     </form>
-  </div>
+
+    <!-- Sticky Right Summary Sidebar -->
+    <aside class="sidebar">
+      <div class="summary-card">
+        <div class="summary-title">
+          <span>Live File Preview</span>
+          <span class="live-dot">ACTIVE</span>
+        </div>
+        <div class="summary-row">
+          <span>Applicant</span>
+          <span id="outName">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Destination</span>
+          <span id="outCountry">Not selected</span>
+        </div>
+        <div class="summary-row">
+          <span>Visa Pathway</span>
+          <span id="outVisa">Student Visa</span>
+        </div>
+        <div class="summary-row">
+          <span>Target Intake</span>
+          <span id="outIntake">—</span>
+        </div>
+        <div class="summary-row">
+          <span>English Test</span>
+          <span id="outTest">IELTS Academic</span>
+        </div>
+        <div class="summary-row">
+          <span>Annual Budget</span>
+          <span id="outBudget">Under ₹10 Lakhs</span>
+        </div>
+      </div>
+
+      <div class="nations-box">
+        <strong>Countries Covered Under Assessment</strong>
+        Canada • USA • United Kingdom • Australia • Germany • Ireland • New Zealand • Schengen Europe • UAE • Singapore • Japan • South Korea
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Live Sidebar Sync
+    const bindText = (inputId, outputId, fallback) => {
+      const el = document.getElementById(inputId);
+      const out = document.getElementById(outputId);
+      if (!el || !out) return;
+      el.addEventListener('input', () => {
+        out.textContent = el.value.trim() || fallback;
+      });
+    };
+    bindText('inName', 'outName', '—');
+    bindText('inCountry', 'outCountry', 'Not selected');
+    bindText('inVisa', 'outVisa', 'Student Visa');
+    bindText('inIntake', 'outIntake', '—');
+    bindText('inTest', 'outTest', 'IELTS Academic');
+    bindText('inBudget', 'outBudget', 'Under ₹10 Lakhs');
+
+    // AJAX Submission with Instant Feedback & Redirect
+    const form = document.getElementById('assessmentForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Transmitting File to Evaluation Desk...';
+      statusBox.style.display = 'block';
+      statusBox.style.color = '#38bdf8';
+      statusBox.textContent = 'Encrypting and sending your assessment profile...';
+
+      const formData = new FormData(form);
+      // Combine multiple checked documents into a single clean line
+      const docs = formData.getAll('Documents_Ready');
+      formData.delete('Documents_Ready');
+      formData.append('Documents_Ready', docs.length ? docs.join(', ') : 'None checked');
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          statusBox.style.color = '#10b981';
+          statusBox.textContent = 'File submitted successfully! Redirecting to confirmation...';
+          window.location.href = 'https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/thank-you.html';
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Complete File for Assessment';
+        statusBox.style.color = '#f59e0b';
+        statusBox.textContent = 'Please make sure your Web3Forms Access Key is added in index.html, then try again.';
+      }
+    });
+  </script>
 </body>
 </html>
