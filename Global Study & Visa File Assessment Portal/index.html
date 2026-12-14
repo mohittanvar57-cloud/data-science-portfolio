@@ -7,14 +7,11 @@
   <style>
     :root {
       --bg: #0b1120;
-      --surface: #111827;
       --card: #1e293b;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --gold: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
@@ -28,7 +25,7 @@
       text-align: center;
       margin-bottom: 28px;
       padding: 28px 20px;
-      background: rgba(30, 41, 59, 0.7);
+      background: rgba(30, 41, 59, 0.75);
       border: 1px solid var(--border);
       border-radius: 16px;
     }
@@ -44,7 +41,7 @@
       margin-bottom: 10px;
       text-transform: uppercase;
     }
-    header.hero h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    header.hero h1 { font-size: 1.85rem; margin-bottom: 8px; }
     header.hero p { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 0.96rem; }
 
     form { display: flex; flex-direction: column; gap: 22px; }
@@ -87,7 +84,7 @@
     .field { margin-bottom: 14px; }
     .field:last-child { margin-bottom: 0; }
     label { display: block; font-size: 0.84rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
       width: 100%;
       padding: 10px 13px;
       border-radius: 8px;
@@ -158,16 +155,15 @@
   <div class="wrapper">
     <header class="hero">
       <span class="pill">All Nations File Evaluation</span>
-      <h1>International Study &amp; Visa File Assessment</h1>
-      <p>Submit your academic, language, financial, and passport profile below for a complete eligibility assessment across Canada, USA, UK, Australia, Germany, Europe &amp; global destinations.</p>
+      <h1>Global Study &amp; Visa File Assessment</h1>
+      <p>Complete your academic, language, financial, and passport profile below for an international eligibility evaluation across Canada, USA, UK, Australia, Germany, Europe &amp; global destinations.</p>
     </header>
 
     <form action="https://formsubmit.co/mohittanvar57@gmail.com" method="POST">
-      <!-- FormSubmit Settings -->
+      <!-- FormSubmit Configuration -->
       <input type="hidden" name="_subject" value="New Global Abroad File Assessment Submission" />
       <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_next" value="https://mohittanvar57-cloud.github.io/assessment/thank-you.html" />
+      <input type="hidden" name="_next" value="https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/thank-you.html" />
       <input type="text" name="_honey" style="display:none" />
 
       <!-- 1. PERSONAL & PASSPORT DETAILS -->
@@ -196,7 +192,7 @@
         <div class="grid-3">
           <div class="field">
             <label>Email Address *</label>
-            <input type="email" name="Email Address" placeholder="applicant@email.com" required />
+            <input type="email" name="email" placeholder="applicant@email.com" required />
           </div>
           <div class="field">
             <label>WhatsApp / Mobile Number *</label>
@@ -206,8 +202,8 @@
             <label>Marital Status *</label>
             <select name="Marital Status" required>
               <option value="Single">Single / Unmarried</option>
-              <option value="Married">Married (Applying Alone)</option>
-              <option value="Married with Spouse/Dependents">Married (With Spouse / Dependents)</option>
+              <option value="Married (Applying Alone)">Married (Applying Alone)</option>
+              <option value="Married (With Spouse / Dependents)">Married (With Spouse / Dependents)</option>
             </select>
           </div>
         </div>
@@ -247,7 +243,7 @@
               <option value="Germany">Germany</option>
               <option value="Ireland">Ireland</option>
               <option value="New Zealand">New Zealand</option>
-              <option value="Schengen / Europe (France, Italy, Netherlands, etc.)">Schengen / Europe</option>
+              <option value="Schengen / Europe">Schengen / Europe (France, Italy, Netherlands, etc.)</option>
               <option value="UAE / Dubai">UAE / Dubai</option>
               <option value="Singapore / Japan / South Korea">Singapore / Japan / South Korea</option>
               <option value="Other Nation">Other Nation (Specify below)</option>
@@ -262,8 +258,8 @@
             <select name="Visa Category" required>
               <option value="Student Visa / Study Permit">Student Visa / Study Permit</option>
               <option value="Work Permit / Skilled Worker">Work Permit / Skilled Worker</option>
-              <option value="Permanent Residency (PR / Express Entry)">Permanent Residency (PR)</option>
-              <option value="Tourist / Visitor / Business Visa">Tourist / Visitor Visa</option>
+              <option value="Permanent Residency (PR)">Permanent Residency (PR / Express Entry)</option>
+              <option value="Tourist / Visitor Visa">Tourist / Visitor / Business Visa</option>
               <option value="Spouse / Dependent Visa">Spouse / Dependent Visa</option>
             </select>
           </div>
@@ -391,7 +387,7 @@
           <div class="field">
             <label>Estimated Annual Budget (Tuition + Living) *</label>
             <select name="Annual Budget" required>
-              <option value="Under ₹10 Lakhs / Public University (Germany/Europe)">Under ₹10 Lakhs (Germany/Public Univ)</option>
+              <option value="Under ₹10 Lakhs (Germany/Public Univ)">Under ₹10 Lakhs (Germany/Public Univ)</option>
               <option value="₹10 Lakhs – ₹18 Lakhs">₹10 Lakhs – ₹18 Lakhs</option>
               <option value="₹18 Lakhs – ₹30 Lakhs">₹18 Lakhs – ₹30 Lakhs</option>
               <option value="₹30 Lakhs – ₹45 Lakhs">₹30 Lakhs – ₹45 Lakhs</option>
