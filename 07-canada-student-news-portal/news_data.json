@@ -1,7 +1,18 @@
 {
-  "last_updated_utc": "2026-12-16 12:41 UTC",
+  "last_updated_utc": "2026-12-16 18:31 UTC",
   "sources_count": 5,
   "articles": [
+    {
+      "title": "IRCC invites 3,000 French speakers to apply for permanent residence",
+      "link": "https://www.cicnews.com/2026/12/ircc-invites-3000-french-speakers-to-apply-for-permanent-residence-1283586.html",
+      "published": "Wed, 16 Dec 2026 15:12:29 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "On Dec. 16, 2026, Canada’s immigration department issued 3,000 invitations to apply (ITAs) for permanent residence (PR) through an Express Entry selection round targeting French speakers. To be considered in this draw, candidates needed to have: A minimum...",
+      "full_brief": "On Dec. 16, 2026, Canada's immigration department issued 3,000 invitations to apply (ITAs) for permanent residence (PR) through an Express Entry selection round targeting French speakers. Express Entry candidates who have filed their PR application and are residing in Canada may be eligible to apply for a Bridging Open Work Permit (BOWP). Eligible candidates who submit a BOWP application before the expiry of their current work permit can continue working under the same conditions through maintained status until a decision is made on their submission, provided they remain in Canada.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/EE-Upcoming-Draw-1.jpg"
+    },
     {
       "title": "Born abroad since December 15, 2025? When Canada’s three-year rule doesn’t apply for citizenship by descent",
       "link": "https://www.cicnews.com/2026/12/born-abroad-since-december-15-2025-when-canadas-three-year-rule-doesnt-apply-for-citizenship-by-descent-1283620.html",
@@ -45,17 +56,6 @@
       "summary": "The number of Express Entry candidates with Comprehensive Ranking System (CRS) scores between 501 and 600 fell by 2,225 between Dec. 6 and Dec. 13, according to data from Immigration, Refugees and Citizenship Canada (IRCC). By contrast, every score range...",
       "full_brief": "The number of Express Entry candidates with Comprehensive Ranking System (CRS) scores between 501 and 600 fell by 2,225 between Dec. 6 and Dec. 13, according to data from Immigration, Refugees and Citizenship Canada (IRCC). By contrast, every score range between 401 and 500 expanded, gaining a combined 1,070 profiles. Across all CRS score ranges, the overall Express Entry pool recorded a net decline of 1,544 candidates.",
       "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/SOEEP-DEC-13.jpg"
-    },
-    {
-      "title": "One year ago, Bill C-3 made millions of Americans Canadian. Here’s what’s happened since",
-      "link": "https://www.cicnews.com/2026/12/one-year-ago-bill-c-3-made-millions-of-americans-canadian-heres-whats-happened-since-1283560.html",
-      "published": "Tue, 15 Dec 2026 14:34:46 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "Bill C-3, An Act to amend the Citizenship Act, took effect exactly a year ago on December 15, 2025. The bill was Canada’s response to a December 2023 ruling by the Ontario Superior Court of Justice that found the first-generation limit on citizenship by...",
-      "full_brief": "Bill C-3, An Act to amend the Citizenship Act, took effect exactly a year ago on December 15, 2025. The bill was Canada's response to a December 2023 ruling by the Ontario Superior Court of Justice that found the first-generation limit on citizenship by descent unconstitutional, saying it created a \"lesser class of citizenship.\" Before the law took effect , Canada's citizenship department did not foresee a big surge in applications. In fact, Immigration Minister Lena Metlege Diab told the House of Commons immigration committee that the department anticipated \"volumes in the tens of thousands over time.\"",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/Bill-C-3_Anniversary.jpg"
     },
     {
       "title": "Australia: Most onshore study visa applicants now have to pay an additional AU$1,500",
@@ -102,9 +102,9 @@
       "banner": ""
     },
     {
-      "title": "Waikato eyes India’s first New Zealand university campus - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRmdKWl85YWJ0QThKZUlLQWV3YXZTZ2pOVldkVTlrTW1fVTdaZ3JCYjB2X2xaNHROWlpDcF9OWVdvZnVEOEZoZ1djT2dmaGtRY2dDTXFKaWVYdTJHY0NYSk9rZnJUblYzMHYwSU1fSWFvQTZtdmFZZWMzRk9aT0d0Rk4zaHlrZw?oc=5",
-      "published": "Fri, 11 Dec 2026 16:29:07 GMT",
+      "title": "Lakehead University English Language Centre set to close - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTXBYOC1uYW13N2toeDNxZGc5WWZxVWdqOUpDNnNZcHljV0RjbjhVVGh4OVdacHl0TlFDV19HTTdKd21COXM5TnY0Y0p6ZUViVExiY3BaY2R2eW5Ec29KbDQwZzA1SW5RTlpWenpRaEwyWDJPRVd3LXpveEpKcGNiMnVmSzM5aGc?oc=5",
+      "published": "Thu, 10 Dec 2026 12:09:14 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
@@ -113,9 +113,9 @@
       "banner": ""
     },
     {
-      "title": "Four in 10 international grads stay on in study country - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZzlPYlFyYWh6NWRWemVqMWh1X0dza3cyNXVJMkc2RHU2bmlRWUZuZ1FjV0FNRk9iUmxQc2NoZjlXYmxjS1BEMkFENzBKaFZCeGVsbjhud0hQZVZoVHV3V29EMWttcFBWakFiUjN0X3hnQ0RYdFFkaGV6cTVzV2FPOVVTcGt3UQ?oc=5",
-      "published": "Wed, 09 Dec 2026 09:41:04 GMT",
+      "title": "Waikato eyes India’s first New Zealand university campus - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRmdKWl85YWJ0QThKZUlLQWV3YXZTZ2pOVldkVTlrTW1fVTdaZ3JCYjB2X2xaNHROWlpDcF9OWVdvZnVEOEZoZ1djT2dmaGtRY2dDTXFKaWVYdTJHY0NYSk9rZnJUblYzMHYwSU1fSWFvQTZtdmFZZWMzRk9aT0d0Rk4zaHlrZw?oc=5",
+      "published": "Fri, 11 Dec 2026 16:29:07 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
@@ -132,17 +132,6 @@
       "badge_color": "#1d4ed8",
       "summary": "Official immigration & visas bulletin reported by Canada.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "full_brief": "Official immigration & visas bulletin reported by Canada.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "banner": ""
-    },
-    {
-      "title": "Canada sees another massive drop in foreign workers and international students - Daily Hive",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNWkxSYTlyZmx6djYxM2F1WFdmeF9GcjRTdlZvWHgxZi1jVVNIN3ExVWtZOTRhdjZYcGxla0NwYkpodU1DQmw0a3kzcVNOSm4wMGh2LUNTd0FmU3c5S3M4Q0ViQWV4X2JCSUlqT3N3TUs1V3BnNGVDbkNMOUE3dWFkNEx6YjdndExKbEE?oc=5",
-      "published": "Tue, 15 Dec 2026 18:22:00 GMT",
-      "source": "IRCC & Study Permit Wire",
-      "category": "Immigration & Visas",
-      "badge_color": "#1d4ed8",
-      "summary": "Official immigration & visas bulletin reported by Daily Hive. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official immigration & visas bulletin reported by Daily Hive. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "banner": ""
     },
     {
@@ -165,6 +154,17 @@
       "badge_color": "#1d4ed8",
       "summary": "Official immigration & visas bulletin reported by Immigration.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "full_brief": "Official immigration & visas bulletin reported by Immigration.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
+      "title": "Canada sees another massive drop in foreign workers and international students - Daily Hive",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNWkxSYTlyZmx6djYxM2F1WFdmeF9GcjRTdlZvWHgxZi1jVVNIN3ExVWtZOTRhdjZYcGxla0NwYkpodU1DQmw0a3kzcVNOSm4wMGh2LUNTd0FmU3c5S3M4Q0ViQWV4X2JCSUlqT3N3TUs1V3BnNGVDbkNMOUE3dWFkNEx6YjdndExKbEE?oc=5",
+      "published": "Tue, 15 Dec 2026 18:22:00 GMT",
+      "source": "IRCC & Study Permit Wire",
+      "category": "Immigration & Visas",
+      "badge_color": "#1d4ed8",
+      "summary": "Official immigration & visas bulletin reported by Daily Hive. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official immigration & visas bulletin reported by Daily Hive. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "banner": ""
     },
     {
