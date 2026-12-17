@@ -444,61 +444,17 @@
   </main>
 
   <script>
-    const cipData = [
-      // STEM
-      { code: "30.7101", title: "Data Analytics, General", cat: "STEM", eligible: true, note: "High-demand diploma/PDD choice" },
-      { code: "30.7001", title: "Data Science, General", cat: "STEM", eligible: true, note: "Core data science & modeling" },
-      { code: "11.0102", title: "Artificial Intelligence", cat: "STEM", eligible: true, note: "AI, ML & deep learning tracks" },
-      { code: "11.0201", title: "Computer Programming / Programmer, General", cat: "STEM", eligible: true, note: "Strong co-op options across Canada" },
-      { code: "11.0701", title: "Computer Science", cat: "STEM", eligible: true, note: "Foundational CS diplomas & certificates" },
-      { code: "11.1003", title: "Computer and Information Systems Security / Cybersecurity", cat: "STEM", eligible: true, note: "Information security & threat management" },
-      { code: "11.0901", title: "Computer Systems Networking and Telecommunications", cat: "STEM", eligible: true, note: "Network engineering & cloud admin" },
-      { code: "11.0801", title: "Web Page, Digital/Multimedia and Information Resources Design", cat: "STEM", eligible: true, note: "Web development & UI/UX tech" },
-      { code: "14.1001", title: "Electrical and Electronics Engineering", cat: "STEM", eligible: true, note: "Engineering & applied tech" },
-      { code: "14.1901", title: "Mechanical Engineering", cat: "STEM", eligible: true, note: "Engineering & manufacturing tech" },
-      { code: "14.0801", title: "Civil Engineering, General", cat: "STEM", eligible: true, note: "Infrastructure & civil tech" },
+let cipData = [];
 
-      // Healthcare & Social Services
-      { code: "51.3801", title: "Registered Nursing / Registered Nurse", cat: "Healthcare", eligible: true, note: "Priority healthcare shortage field" },
-      { code: "51.3901", title: "Licensed Practical / Vocational Nurse Training (LPN)", cat: "Healthcare", eligible: true, note: "2-year practical nursing diplomas" },
-      { code: "51.2602", title: "Home Health Aide / Health Care Assistant (HCA)", cat: "Healthcare", eligible: true, note: "Hands-on patient & senior care" },
-      { code: "51.1004", title: "Clinical / Medical Laboratory Technician", cat: "Healthcare", eligible: true, note: "Lab diagnostics & pathology support" },
-      { code: "51.0805", title: "Pharmacy Technician / Assistant", cat: "Healthcare", eligible: true, note: "Regulated pharmacy support track" },
-      { code: "51.0602", title: "Dental Hygiene / Hygienist", cat: "Healthcare", eligible: true, note: "Clinical dental care diploma" },
-      { code: "19.0710", title: "Developmental Services Worker", cat: "Healthcare", eligible: true, note: "Social & developmental support" },
-      { code: "51.0706", title: "Health Information / Medical Records Administration", cat: "Not Eligible", eligible: false, note: "Often NOT PGWP-eligible—verify carefully" },
-
-      // Transport
-      { code: "52.0203", title: "Logistics, Materials, and Supply Chain Management", cat: "Transport", eligible: true, note: "Business-adjacent PGWP-eligible code" },
-      { code: "49.0205", title: "Truck and Bus Driver / Commercial Vehicle Operator", cat: "Transport", eligible: true, note: "Commercial transport pathway" },
-      { code: "49.0102", title: "Airline / Commercial / Professional Pilot and Flight Crew", cat: "Transport", eligible: true, note: "PGWP-eligible flight schools exempt" },
-
-      // Education
-      { code: "13.0101", title: "Education, General", cat: "Education", eligible: true, note: "Teaching & educational studies" },
-      { code: "13.1001", title: "Special Education and Teaching, General", cat: "Education", eligible: true, note: "High demand in K-12 support" },
-      { code: "13.1202", title: "Elementary Education and Teaching", cat: "Education", eligible: true, note: "Eligible under updated IRCC dates" },
-      { code: "13.1205", title: "Secondary Education and Teaching", cat: "Education", eligible: true, note: "Eligible under updated IRCC dates" },
-
-      // Skilled Trades
-      { code: "46.0201", title: "Carpentry / Carpenter", cat: "Trades", eligible: true, note: "Construction skilled trade" },
-      { code: "46.0302", title: "Electrician", cat: "Trades", eligible: true, note: "High-demand trade across provinces" },
-      { code: "46.0503", title: "Plumbing Technology / Plumber", cat: "Trades", eligible: true, note: "Red Seal aligned trade pathway" },
-      { code: "47.0201", title: "Heating, Air Conditioning, Ventilation & Refrigeration (HVAC)", cat: "Trades", eligible: true, note: "Strong year-round employer demand" },
-      { code: "48.0508", title: "Welding Technology / Welder", cat: "Trades", eligible: true, note: "Industrial fabrication trade" },
-
-      // Agriculture & Agri-Food
-      { code: "01.0000", title: "Agriculture, General", cat: "Agriculture", eligible: true, note: "Core agri-sector diploma" },
-      { code: "01.0102", title: "Agribusiness / Agricultural Business Operations", cat: "Agriculture", eligible: true, note: "Agri-management & food supply" },
-      { code: "01.0604", title: "Greenhouse Operations and Management", cat: "Agriculture", eligible: true, note: "Commercial horticulture" },
-      { code: "12.0506", title: "Meat Cutting / Meat Cutter", cat: "Agriculture", eligible: true, note: "Agri-food processing shortage" },
-
-      // Commonly Ineligible
-      { code: "52.0201", title: "Business Administration and Management, General", cat: "Not Eligible", eligible: false, note: "Outside 2026 non-degree PGWP list" },
-      { code: "52.1101", title: "International Business / Trade / Commerce", cat: "Not Eligible", eligible: false, note: "Outside 2026 non-degree PGWP list" },
-      { code: "52.1401", title: "Marketing / Marketing Management, General", cat: "Not Eligible", eligible: false, note: "Outside 2026 non-degree PGWP list" },
-      { code: "52.0301", title: "Accounting", cat: "Not Eligible", eligible: false, note: "Outside 2026 non-degree PGWP list" },
-      { code: "52.0901", title: "Hospitality Administration / Management, General", cat: "Not Eligible", eligible: false, note: "Outside 2026 non-degree PGWP list" }
-    ];
+fetch("./cip_codes.json")
+  .then(res => res.json())
+  .then(data => {
+    cipData = data;
+    renderTable();
+  })
+  .catch(() => {
+    resultCount.textContent = "Could not load cip_codes.json — check that it sits in the same folder.";
+  });
 
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
