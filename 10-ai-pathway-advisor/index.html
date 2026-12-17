@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Study & Budget Pathway Advisor (2026) | Mohit Kumar</title>
+  <meta name="description" content="Smart rule-based advisor that generates the best-case Canada study pathway, budget breakdown, and PGWP-eligible options from your profile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: rgba(15, 23, 42, 0.8);
+      --surface-light: rgba(30, 41, 59, 0.65);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.2);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.13), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.1), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-bg);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #f8fafc, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p { color: var(--muted); font-size: 0.98rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .bot-placeholder {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .badge-best { background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-warn { background: var(--amber-bg); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-risk { background: var(--red-bg); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    .result-block {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .result-block h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .result-block p,
+    .result-block li {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .result-block ul { padding-left: 18px; margin-top: 6px; }
+    .result-block li { margin-bottom: 4px; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .stat-val { font-size: 0.98rem; font-weight: 700; color: #7dd3fc; margin-top: 2px; }
+
+    .cip-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { color: #7dd3fc; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-badge">AI</div>
+        <span>Pathway Advisor Bot</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/09-pgwp-cip-eligibility-checker/">CIP Checker</a>
+        <a href="https://mohittanvar57-cloud.github.io/data-science-portfolio/08-global-file-assessment-portal/">File Assessment</a>
+        <a href="https://mohittanvar57-cloud.github.io/">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">● Zero-API Smart Decision Engine • Updated for Sept 2026 IRCC Rules</div>
+      <h1>AI Study &amp; Budget Pathway Advisor</h1>
+      <p>Enter your budget, academic background, English score, and preferred sector. The bot instantly calculates your best-case Canada pathway, proof-of-funds check, PGWP-eligible programs, and action plan.</p>
+    </section>
+
+    <div class="layout">
+      <!-- Left: User Profile Form -->
+      <section class="card">
+        <h2>1. Your Current Profile</h2>
+        <form id="advisorForm">
+          <div class="field">
+            <label for="budget">Total 1st-Year Budget (INR ₹)</label>
+            <input type="number" id="budget" min="10" max="100" step="1" value="28" required />
+            <small style="color:var(--muted); font-size:0.76rem;">Enter in Lakhs (e.g., 28 = ₹28 Lakhs)</small>
+          </div>
+
+          <div class="field">
+            <label for="education">Highest Completed Education</label>
+            <select id="education">
+              <option value="12th">12th Grade (Senior Secondary)</option>
+              <option value="bachelor" selected>Bachelor’s Degree (B.Tech / B.Sc / BCA / B.Com)</option>
+              <option value="diploma">College Diploma / Polytechnic</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sector">Target Study Sector</label>
+            <select id="sector">
+              <option value="STEM" selected>STEM (Data Analytics, AI, CS, Cybersecurity)</option>
+              <option value="Healthcare">Healthcare &amp; Social Services (Nursing, HCA, Lab)</option>
+              <option value="Transport">Supply Chain / Logistics / Transport</option>
+              <option value="Trades">Skilled Trades (HVAC, Electrician, Welding)</option>
+              <option value="Business">General Business / Marketing / Accounting</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ielts">IELTS Overall Band (or equivalent)</label>
+            <select id="ielts">
+              <option value="5.5">5.5 (Below college standard)</option>
+              <option value="6.0">6.0 (Meets CLB 5–7 baseline)</option>
+              <option value="6.5" selected>6.5 (No band below 6.0 — Strong)</option>
+              <option value="7.0">7.0+ (Very Strong)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="region">Preferred Region in Canada</label>
+            <select id="region">
+              <option value="outside" selected>Outside Ontario (BC, AB, SK, MB, Atlantic)</option>
+              <option value="ontario">Ontario (Toronto / GTA / London / Ottawa)</option>
+              <option value="any">Anywhere with Best ROI &amp; Job Market</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="refusal">Previous Visa Refusals (Any Country)?</label>
+            <select id="refusal">
+              <option value="no" selected>No Refusals</option>
+              <option value="yes">Yes — 1 or More Refusals</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Generate Best-Case Scenario →</button>
+        </form>
+      </section>
+
+      <!-- Right: Bot Output Panel -->
+      <section class="card" id="outputPanel">
+        <h2>2. Bot Recommendation Report</h2>
+        <div class="bot-placeholder" id="placeholder">
+          Fill out your profile on the left and click <strong>Generate Best-Case Scenario</strong> to see your personalized roadmap, eligible CIP codes, tuition/living breakdown, and risk alerts.
+        </div>
+        <div id="results" style="display: none;"></div>
+      </section>
+    </div>
+
+    <footer>
+      Built by <a href="https://mohittanvar57-cloud.github.io/">Mohit Kumar</a> • 100% Client-Side on GitHub Pages • Always verify final rules on <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html" target="_blank" rel="noopener">Canada.ca</a>
+    </footer>
+  </main>
+
+  <script>
+    const CAD_TO_INR = 62; // Approximate planning rate
+    const IRCC_LIVING_CAD = 23448; // Effective Sept 1, 2026 (single applicant outside Quebec)
+
+    const programDB = {
+      STEM: {
+        title: "2-Year Data Analytics / AI / Computer Programming Diploma",
+        cip: "30.7101 / 11.0102 / 11.0201",
+        pgwp: true,
+        clb: "CLB 5 (non-degree) or CLB 7 (degree)",
+        estTuitionCad: 19500,
+        collegesOutside: ["BCIT (Burnaby, BC)", "Douglas College (New Westminster, BC)", "Saskatchewan Polytechnic (SK)", "SAIT / NAIT (AB)"],
+        collegesOntario: ["Seneca Polytechnic (Toronto, ON)", "Humber Polytechnic (Toronto, ON)", "Algonquin College (Ottawa, ON)"]
+      },
+      Healthcare: {
+        title: "2-Year Practical Nursing / Health Care Assistant / Developmental Services",
+        cip: "51.3901 / 51.2602 / 19.0710",
+        pgwp: true,
+        clb: "CLB 5 (non-degree)",
+        estTuitionCad: 18500,
+        collegesOutside: ["Selkirk College (BC)", "Bow Valley College (AB)", "NSCC (Nova Scotia)", "RRC Polytech (MB)"],
+        collegesOntario: ["Fanshawe College (London, ON)", "Niagara College (ON)", "Conestoga College (ON)"]
+      },
+      Transport: {
+        title: "2-Year Supply Chain Management & Logistics Diploma",
+        cip: "52.0203",
+        pgwp: true,
+        clb: "CLB 5 (non-degree)",
+        estTuitionCad: 17500,
+        collegesOutside: ["NBCC (New Brunswick)", "Red River College Polytech (MB)", "SAIT (AB)"],
+        collegesOntario: ["Seneca Polytechnic (ON)", "Lambton College (ON)", "Algonquin College (ON)"]
+      },
+      Trades: {
+        title: "2-Year HVAC / Electrician / Welding / Mechanical Tech",
+        cip: "47.0201 / 46.0302 / 48.0508",
+        pgwp: true,
+        clb: "CLB 5 (non-degree)",
+        estTuitionCad: 18000,
+        collegesOutside: ["Saskatchewan Polytechnic (SK)", "NAIT (AB)", "BCIT (BC)", "NSCC (NS)"],
+        collegesOntario: ["George Brown College (ON)", "Mohawk College (ON)", "Fanshawe College (ON)"]
+      },
+      Business: {
+        title: "General Business / Marketing / Accounting Diploma",
+        cip: "52.0201 / 52.1401 / 52.0301",
+        pgwp: false,
+        clb: "N/A (Outside 2026 PGWP CIP List)",
+        estTuitionCad: 17000,
+        collegesOutside: ["Pivot to Supply Chain (52.0203) or Data Analytics (30.7101)"],
+        collegesOntario: ["Pivot to a Master's Degree (exempt from CIP) or STEM Diploma"]
+      }
+    };
+
+    document.getElementById("advisorForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const budgetLakhs = Number(document.getElementById("budget").value);
+      const education = document.getElementById("education").value;
+      const sector = document.getElementById("sector").value;
+      const ielts = Number(document.getElementById("ielts").value);
+      const region = document.getElementById("region").value;
+      const refusal = document.getElementById("refusal").value;
+
+      const prog = programDB[sector];
+      const totalRequiredCad = IRCC_LIVING_CAD + prog.estTuitionCad + 2000; // Living + 1st yr tuition + est. travel
+      const totalRequiredLakhs = Math.round((totalRequiredCad * CAD_TO_INR) / 100000);
+      const budgetGap = budgetLakhs - totalRequiredLakhs;
+
+      const colleges =
+        region === "ontario"
+          ? prog.collegesOntario
+          : region === "outside"
+          ? prog.collegesOutside
+          : [...prog.collegesOutside.slice(0, 2), prog.collegesOntario[0]];
+
+      let verdictBadge = `<span class="result-badge badge-best">✓ Strong Best-Case Match</span>`;
+      if (!prog.pgwp) {
+        verdictBadge = `<span class="result-badge badge-risk">✕ High Risk — Not PGWP Eligible (Diploma)</span>`;
+      } else if (budgetGap < 0 || ielts < 6.0 || refusal === "yes") {
+        verdictBadge = `<span class="result-badge badge-warn">⚠ Eligible With Adjustments Needed</span>`;
+      }
+
+      const warnings = [];
+      if (!prog.pgwp) {
+        warnings.push("General Business/Marketing/Accounting diplomas are NOT on IRCC's 2026 PGWP field-of-study list. Switch to Supply Chain (52.0203), Data Analytics (30.7101), or a Master's degree (exempt from CIP rules).");
+      }
+      if (budgetGap < 0) {
+        warnings.push(`Your entered budget (₹${budgetLakhs}L) is roughly ₹${Math.abs(budgetGap)}L below the estimated ₹${totalRequiredLakhs}L needed for 1st-year tuition + CA$${IRCC_LIVING_CAD.toLocaleString()} IRCC living expenses + travel. Consider a bank education loan or lower-tuition Atlantic/Prairie colleges (e.g., NSCC, Sask Polytech).`);
+      }
+      if (ielts < 6.0) {
+        warnings.push("Retake IELTS/PTE to reach at least 6.0 overall (ideally 6.5 with no band < 6.0) before applying to public colleges.");
+      }
+      if (refusal === "yes") {
+        warnings.push("Because of a previous refusal, write a focused Statement of Purpose (SOP) explaining how this program builds logically on your past education/work, and show clean 6-month bank statements.");
+      }
+      if (education === "bachelor" && prog.pgwp) {
+        warnings.push("With a Bachelor's degree, also compare a 1–2 year Public University Master's program—degree grads are exempt from the PAL/TAL cap and CIP field-of-study list (requires CLB 7 for PGWP).");
+      }
+
+      const steps = [
+        `Shortlist 2–3 public DLIs: <strong>${colleges.slice(0, 3).join(", ")}</strong>.`,
+        `Request the exact 6-digit CIP code (${prog.cip}) in writing from the college admissions office.`,
+        `Verify that exact code on Canada.ca's official PGWP field-of-study page and save a dated screenshot.`,
+        `Prepare at least <strong>CA$${totalRequiredCad.toLocaleString()} (~₹${totalRequiredLakhs} Lakhs)</strong> in verifiable funds (tuition receipt + GIC/bank statements + source of income).`,
+        `Secure your Provincial Attestation Letter (PAL/TAL) after paying the deposit (unless applying for a Master's/PhD).`
+      ];
+
+      document.getElementById("placeholder").style.display = "none";
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.style.display = "block";
+      resultsDiv.innerHTML = `
+        ${verdictBadge}
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">Est. 1st-Year Total (IRCC)</div>
+            <div class="stat-val">CA$${totalRequiredCad.toLocaleString()} (~₹${totalRequiredLakhs}L)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">PGWP Language Req</div>
+            <div class="stat-val">${prog.clb}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">IRCC Living Cost (Sept 2026)</div>
+            <div class="stat-val">CA$${IRCC_LIVING_CAD.toLocaleString()}/yr</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Budget Status</div>
+            <div class="stat-val" style="color:${budgetGap >= 0 ? '#6ee7b7' : '#fda4af'};">
+              ${budgetGap >= 0 ? `+₹${budgetGap}L Buffer` : `-₹${Math.abs(budgetGap)}L Shortfall`}
+            </div>
+          </div>
+        </div>
+
+        <div class="result-block">
+          <h3>Recommended Best-Case Pathway</h3>
+          <p><strong>${prog.title}</strong></p>
+          <p style="margin-top:4px;">Target CIP 2021 Code(s): <span class="cip-tag">${prog.cip}</span></p>
+          <p style="margin-top:6px;">Top Public Colleges: ${colleges.join(" • ")}</p>
+        </div>
+
+        ${warnings.length ? `
+        <div class="result-block" style="border-color: rgba(245,158,11,0.35);">
+          <h3>⚠ Alerts &amp; Optimizations for Your Profile</h3>
+          <ul>${warnings.map(w => `<li>${w}</li>`).join("")}</ul>
+        </div>` : ""}
+
+        <div class="result-block">
+          <h3>Step-by-Step Action Plan</h3>
+          <ul>${steps.map(s => `<li>${s}</li>`).join("")}</ul>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
