@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live AI Study & Visa Advisor Chat | Mohit Kumar</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -101,6 +103,34 @@
       cursor: pointer;
     }
     .input-row button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .msg.bot {
+  white-space: normal;
+  overflow-x: auto;
+}
+.msg.bot p { margin: 0 0 8px; }
+.msg.bot p:last-child { margin-bottom: 0; }
+.msg.bot strong { color: #f8fafc; font-weight: 700; }
+.msg.bot ul, .msg.bot ol { margin: 6px 0 8px 18px; }
+.msg.bot li { margin-bottom: 4px; }
+.msg.bot table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.85rem;
+}
+.msg.bot th, .msg.bot td {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 8px 10px;
+  text-align: left;
+}
+.msg.bot th {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  font-weight: 700;
+}
+.msg.bot tr:nth-child(even) td {
+  background: rgba(15, 23, 42, 0.45);
+}
   </style>
 </head>
 <body>
@@ -132,14 +162,23 @@ const WORKER_URL = "https://study-abroad-ai-proxy.mohittanvar57.workers.dev";;
     const userInput = document.getElementById("userInput");
     const sendBtn = document.getElementById("sendBtn");
 
-    function addMsg(text, role) {
-      const div = document.createElement("div");
-      div.className = `msg ${role}`;
-      div.textContent = text;
-      messages.appendChild(div);
-      messages.scrollTop = messages.scrollHeight;
-      return div;
-    }
+  function setBotMarkdown(el, text) {
+  const html = marked.parse(text);
+  el.innerHTML = DOMPurify.sanitize(html);
+}
+
+function addMsg(text, role) {
+  const div = document.createElement("div");
+  div.className = `msg ${role}`;
+  if (role === "bot") {
+    setBotMarkdown(div, text);
+  } else {
+    div.textContent = text;
+  }
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+  return div;
+}
 
     chatForm.addEventListener("submit", async (e) => {
       e.preventDefault();
