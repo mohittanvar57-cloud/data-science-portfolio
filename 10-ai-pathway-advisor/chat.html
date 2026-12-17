@@ -198,7 +198,7 @@ function addMsg(text, role) {
           body: JSON.stringify({ message: text }),
         });
         const data = await res.json();
-        loading.textContent = data.reply || data.error || "No response received.";
+        setBotMarkdown(loading, data.reply || data.error || "No response received.");
       } catch {
         loading.textContent = "Could not connect to the AI proxy. Check your Cloudflare Worker URL and CORS origin.";
       } finally {
