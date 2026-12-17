@@ -36,15 +36,16 @@
     }
     header a { color: var(--muted); text-decoration: none; font-size: 0.88rem; margin-left: 16px; }
     header a:hover { color: var(--text); }
-    .chat-wrap {
-      max-width: 820px;
-      width: 100%;
-      margin: 24px auto;
-      padding: 0 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+    ..chat-wrap {
+  max-width: 1100px; /* Change to 100% if you want edge-to-edge */
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 58px); /* Full screen minus header height */
+}
     .messages {
       flex: 1;
       background: var(--surface);
