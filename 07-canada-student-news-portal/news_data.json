@@ -1,7 +1,18 @@
 {
-  "last_updated_utc": "2026-12-17 18:30 UTC",
+  "last_updated_utc": "2026-12-18 00:38 UTC",
   "sources_count": 5,
   "articles": [
+    {
+      "title": "IRCC’s application inventory shrinks for third consecutive month",
+      "link": "https://www.cicnews.com/2026/12/irccs-application-inventory-shrinks-for-third-consecutive-month-1283694.html",
+      "published": "Thu, 17 Dec 2026 19:06:30 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "Immigration, Refugees and Citizenship Canada (IRCC) recorded its third consecutive monthly decline in applications awaiting finalization, with its inventory falling by 16,540 to 1,492,135 as of Oct. 31. The latest inventory count comes from the...",
+      "full_brief": "Immigration, Refugees and Citizenship Canada (IRCC) recorded its third consecutive monthly decline in applications awaiting finalization, with its inventory falling by 16,540 to 1,492,135 as of Oct. 31. The latest inventory count comes from the department’s \"Inside IRCC’s application processing system\" webpage, updated Dec. 15 with data reflecting the status of permanent residence, temporary residence and citizenship application processing as of Oct. 31. October's decline brings the inventory below 1.5 million for the first time since IRCC began reporting it in its current format, starting with data as of May 31.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/IRCC-APPLICATION-INVENTORY.jpg"
+    },
     {
       "title": "Canada’s proof of citizenship finalizations dipped in October as the queue grew",
       "link": "https://www.cicnews.com/2026/12/canadas-proof-of-citizenship-finalizations-dipped-in-october-as-the-queue-grew-1283679.html",
@@ -47,17 +58,6 @@
       "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/Greater-Sudbury-REDI.jpg"
     },
     {
-      "title": "IRCC invites 3,000 French speakers to apply for permanent residence",
-      "link": "https://www.cicnews.com/2026/12/ircc-invites-3000-french-speakers-to-apply-for-permanent-residence-1283586.html",
-      "published": "Wed, 16 Dec 2026 15:12:29 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "On Dec. 16, 2026, Canada’s immigration department issued 3,000 invitations to apply (ITAs) for permanent residence (PR) through an Express Entry selection round targeting French speakers. To be considered in this draw, candidates needed to have: A minimum...",
-      "full_brief": "On Dec. 16, 2026, Canada's immigration department issued 3,000 invitations to apply (ITAs) for permanent residence (PR) through an Express Entry selection round targeting French speakers. Express Entry candidates who have filed their PR application and are residing in Canada may be eligible to apply for a Bridging Open Work Permit (BOWP). Eligible candidates who submit a BOWP application before the expiry of their current work permit can continue working under the same conditions through maintained status until a decision is made on their submission, provided they remain in Canada.",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/EE-Upcoming-Draw-1.jpg"
-    },
-    {
       "title": "International education must help deliver Canada’s new foreign policy, sector says - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaDNUd1hFTnNRdkVIQnFvUS1xOS1kZ2hmZzlJSnRpbnhabDBoOUoyS0xhakNmTkc1U1RuWC1HQUZqRzhjdHVRWE44MWdfd2prNFhRenRVT3pjQmEyQzFaV0xaeDctQjRqU0lCNTNtRFVDSnhWTUdBamlPalljMEh2RVF6dDhla3VZNl84RDdqUTZqV3VZUXBRczliaXpzMzlka1BsRzI2Zw?oc=5",
       "published": "Fri, 11 Dec 2026 11:09:16 GMT",
@@ -72,6 +72,17 @@
       "title": "Why has Indian graduate enrolment in the US fallen by a third? - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQmV4bVpZdXhSWjZUMGx2TW8zdUUwTUpFaFptV0p3dmNxNW5ybFVVT09VUGR5TWh2emc3X2JDc1hRSm5TenQ2VmVOQlU2aVo1OFNFTFROOXU5VWdUaldlWk5HRmVsRExsdzFteV9PWFhNZlhyQWhHWC1hSGFsTk50NFQwM3pRa2xDNlhsZ2p3?oc=5",
       "published": "Tue, 15 Dec 2026 12:26:55 GMT",
+      "source": "The PIE News Canada",
+      "category": "Work & Careers",
+      "badge_color": "#6d28d9",
+      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
+      "title": "No visa, no borders: how online research programs are opening up elite education - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQaTBKRWE5d0J0LUpfOEkxc1Y4TWpzbG1BZ0gzMnBBMXlic3FkS2tkQURFeE5iaXZEWi1ES0pJWDdUMFBROFJWSmNRS1FiYk13aDJjQm92WWVNeTFSX2hhUjh5TEVYRElPa0lFMDNfRndOTnBJYWNtN1BLdlAtaWdWQ1NQS3NRR29LTWZCR190Vm5TQ3RTNTR0cDd2NUV6am5yZXlHUw?oc=5",
+      "published": "Mon, 14 Dec 2026 17:52:32 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
@@ -102,17 +113,6 @@
       "banner": ""
     },
     {
-      "title": "Push immigration minister to back international students, Canadian MP urges - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaTF6WmRMemFUUFYwZmlIZDJIQVlvRTdqa0ZwNU5FenpXTDcyMG5IS0VaNExqZmcyYXBGV0pIbUhaZzBPLWVVOWFua1J3cm54YXJWOTlKZ2lFeWpGLS1HOWlqcmt5QzFfM0llQ2s3TThia1piV0lfeVFMNDljMW8wc2lMZ1U5NHZUUk45V09lX0FZQTQ2SXRrY3R1Q3FmOW8?oc=5",
-      "published": "Thu, 26 Nov 2026 09:31:51 GMT",
-      "source": "The PIE News Canada",
-      "category": "Work & Careers",
-      "badge_color": "#6d28d9",
-      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "banner": ""
-    },
-    {
       "title": "2027 provincial and territorial allocations under the international student cap - Canada.ca",
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPUjVaTk1NTEh3ZnYyM1hnQW43eEFSbjVxeUNiZnRqY3hHdUdnWFdVb2Zmd3JTY2RZUHB4aUtjSUxRclViTXpsSlhXRFY5TFRBQ0R2dmJQSGZGYndhbF95eUViOG96WWZiUGota0YzcTk5b1RLM1Q3MHpUV0JpSF9nSEZReG5DcjZkdUFDckZhWG1CdkpxRVBRT3dnelB6Tl9nbDB0TDZpR3UxZXFzQ0JHenBzbkJCRktLLUUwMmtabi1LSjNyVDl2TnFKUkxPOGRNakhTSW5fYk0?oc=5",
       "published": "Tue, 01 Dec 2026 08:00:00 GMT",
@@ -121,6 +121,17 @@
       "badge_color": "#1d4ed8",
       "summary": "Official immigration & visas bulletin reported by Canada.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "full_brief": "Official immigration & visas bulletin reported by Canada.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
+      "title": "Canada and India sign mobility pact as Modi backs branch campuses - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSkY1OGZmVV9TSnU2UTNVdEdSeEVFOHcwdUVQbHNEZ3B1Q2N0a2Y4WUo0WWw1VVIwbkhfdVlTaVIyZ3UwUHI1ekRvVjJxUmlCdjk4RU1CZWpzd1hHX1FvbFh5el9MSE5zcFNzNVA0UEYzY2hlbXkyYWdXOEtyQWdQZVpfYU40c1NfLUFOM3lyRFpsX28?oc=5",
+      "published": "Thu, 17 Dec 2026 16:20:17 GMT",
+      "source": "IRCC & Study Permit Wire",
+      "category": "Immigration & Visas",
+      "badge_color": "#1d4ed8",
+      "summary": "Official immigration & visas bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official immigration & visas bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "banner": ""
     },
     {
@@ -157,14 +168,14 @@
       "banner": ""
     },
     {
-      "title": "Canada: 2027 International Student Cap and Provincial and Territorial Allocations Announced - Fragomen",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRnFwc3FrVnVCWkdFVmxlclpwcV8zSjRuT0VVbGhhZjN0WVVpYXFWWGdvN0FDclpNWmZ1Q2RjbE5Ld3lqQnY5eHBfbGYtOUgtbEFSS2Zpek5ScDNZc0FnZk50akN0OGVvY0pUOGhBTTN5VzVzak9TalNrS2NSakJTUlJMSS1jQVd3MURJVkpNUXhKQjBWTXJCZDFnUFhvN1VSRHVUamNYZE1LQ1RVS213dnNHcmNFMVJBSGtFdUstSDk5ZWkwWFpYRA?oc=5",
-      "published": "Thu, 03 Dec 2026 08:00:00 GMT",
-      "source": "IRCC & Study Permit Wire",
-      "category": "Immigration & Visas",
-      "badge_color": "#1d4ed8",
-      "summary": "Official immigration & visas bulletin reported by Fragomen. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official immigration & visas bulletin reported by Fragomen. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "title": "Flawed campus antisemitism surveys should not drive federal policy - University Affairs",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNR0FzSFBuVGlOcUVhRDZBX19tOG5LR29vU0R4VnFMX3VGQnU3RjJjYmpwLTBqeUtiYV80dWE0aTNHTG5PR0RmWnl2ZW5mdXdwWEVwNXQ4NXdqMjN0eTJIVGhIelUyMVB1RTBuRGZRbTRwb1R1ZGd1LWV4X1l3Vk5MY3lBUEFtTGxZWk9QLVZzUy11ajhSTmNYaDV5MXVjYzRLOC1vZGEwdw?oc=5",
+      "published": "Thu, 17 Dec 2026 18:30:21 GMT",
+      "source": "University Affairs & Campus Wire",
+      "category": "Universities & Admissions",
+      "badge_color": "#0369a1",
+      "summary": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "banner": ""
     },
     {
@@ -204,17 +215,6 @@
       "title": "How social movements shape Canadian universities - University Affairs",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaUxrbm9yWjBFN2dSYUo0WWI4ZWJidV8xUGd3YVJncmE5Mk5aM3hOZlRqNXhhbC0yR2sxQ1dzOFlwOTFKQ2FQOU9nd2dVNTNMSE5vT2pxS01aZVNwTlpkam8yOEFvd085VEpRX0FtSHJFYzdWYWRLTTcxb2k1MDhhMEg1b3N5Rm51WXNOc25SOHk?oc=5",
       "published": "Tue, 21 Apr 2026 07:00:00 GMT",
-      "source": "University Affairs & Campus Wire",
-      "category": "Universities & Admissions",
-      "badge_color": "#0369a1",
-      "summary": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "banner": ""
-    },
-    {
-      "title": "Canadian universities and the new defence imperative: the case in favour - University Affairs",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSHBWQW9rOGVpTEdVelhObC00QTBuTzZXbHdtMjcwMXBMUWxDaVpUSXVxVXFENnZPT1BLX1ZkT1NhS0lPRkFGVTloVl8xSU1HU1ZTcEU1VUJQR3hPTUJxQ0h1VWJwdDF6YTVsTy1RLTRfOW1rQmdtZWxHOG93WThZa2FZZVN0cTF0akRwTGxaNVFGd3o2Y0ZnS0N0WWd6V3NmcHlWMWlzMUMySjZmaFE?oc=5",
-      "published": "Sun, 23 Aug 2026 07:00:00 GMT",
       "source": "University Affairs & Campus Wire",
       "category": "Universities & Admissions",
       "badge_color": "#0369a1",
