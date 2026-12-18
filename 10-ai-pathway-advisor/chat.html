@@ -3,140 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live AI Study & Visa Advisor Chat | Mohit Kumar</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>studhelp.ai — Live AI Study &amp; Visa Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
   <style>
     :root {
       --bg: #0b1120;
-      --surface: rgba(15, 23, 42, 0.85);
+      --surface: rgba(15, 23, 42, 0.88);
       --border: rgba(148, 163, 184, 0.16);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%), var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 92%, rgba(99, 102, 241, 0.12), transparent 36%),
+        var(--bg);
       color: var(--text);
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
+
     header {
-      padding: 14px 20px;
+      padding: 12px 24px;
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 17, 32, 0.85);
+      background: rgba(11, 17, 32, 0.9);
       backdrop-filter: blur(12px);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
-    header a { color: var(--muted); text-decoration: none; font-size: 0.88rem; margin-left: 16px; }
-    header a:hover { color: var(--text); }
-    ..chat-wrap {
-  max-width: 1100px; /* Change to 100% if you want edge-to-edge */
-  width: 100%;
-  margin: 0 auto;
-  padding: 16px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 58px); /* Full screen minus header height */
-}
-    .messages {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-left: 18px;
+      transition: color 0.15s;
+    }
+
+    header nav a:hover { color: var(--text); }
+
+    .chat-wrap {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 20px;
       flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      overflow-y: auto;
-      min-height: 440px;
-      max-height: 65vh;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
     }
+
+    /* Only the outer chat feed scrolls */
+    .messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth;
+    }
+
+    .messages::-webkit-scrollbar { width: 6px; }
+    .messages::-webkit-scrollbar-track { background: transparent; }
+    .messages::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+
+    /* Force every bubble to expand naturally — zero inner scrollbars */
     .msg {
-      padding: 12px 16px;
-      border-radius: 14px;
-      max-width: 86%;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      white-space: pre-wrap;
+      flex-shrink: 0;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      line-height: 1.68;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
+
     .msg.bot {
       align-self: flex-start;
-      background: rgba(30, 41, 59, 0.9);
+      max-width: 92%;
+      background: var(--surface);
       border: 1px solid var(--border);
+      white-space: normal;
     }
+
     .msg.user {
       align-self: flex-end;
+      max-width: 78%;
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       color: #fff;
+      white-space: pre-wrap;
     }
+
+    /* Clean Markdown formatting */
+    .msg.bot p { margin: 0 0 10px; }
+    .msg.bot p:last-child { margin-bottom: 0; }
+    .msg.bot strong { color: #f8fafc; font-weight: 700; }
+    .msg.bot h1, .msg.bot h2, .msg.bot h3 {
+      margin: 16px 0 8px;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+    .msg.bot h1:first-child, .msg.bot h2:first-child, .msg.bot h3:first-child {
+      margin-top: 0;
+    }
+    .msg.bot ul, .msg.bot ol { margin: 8px 0 12px 22px; }
+    .msg.bot li { margin-bottom: 6px; }
+    .msg.bot code {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    /* Only wide tables scroll horizontally on small screens */
+    .msg.bot table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.88rem;
+      border-radius: 8px;
+    }
+    .msg.bot th, .msg.bot td {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 10px 12px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .msg.bot th {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .msg.bot tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.45);
+    }
+
     .input-row {
       display: flex;
       gap: 10px;
       margin-top: 12px;
+      flex-shrink: 0;
     }
+
     .input-row input {
       flex: 1;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 14px 18px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       outline: none;
+      transition: border-color 0.15s;
     }
+
     .input-row input:focus { border-color: var(--accent); }
+
     .input-row button {
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       color: #fff;
       border: none;
-      padding: 0 22px;
-      border-radius: 12px;
+      padding: 0 24px;
+      border-radius: 14px;
       font-weight: 700;
+      font-size: 0.94rem;
       cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s;
     }
-    .input-row button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .msg.bot {
-  white-space: normal;
-  overflow-x: auto;
-}
-.msg.bot p { margin: 0 0 8px; }
-.msg.bot p:last-child { margin-bottom: 0; }
-.msg.bot strong { color: #f8fafc; font-weight: 700; }
-.msg.bot ul, .msg.bot ol { margin: 6px 0 8px 18px; }
-.msg.bot li { margin-bottom: 4px; }
-.msg.bot table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 10px 0;
-  font-size: 0.85rem;
-}
-.msg.bot th, .msg.bot td {
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  padding: 8px 10px;
-  text-align: left;
-}
-.msg.bot th {
-  background: rgba(56, 189, 248, 0.14);
-  color: #7dd3fc;
-  font-weight: 700;
-}
-.msg.bot tr:nth-child(even) td {
-  background: rgba(15, 23, 42, 0.45);
-}
+
+    .input-row button:hover { opacity: 0.92; transform: translateY(-1px); }
+    .input-row button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    @media (max-width: 680px) {
+      header nav { display: none; }
+      .msg.bot { max-width: 100%; }
+      .msg.user { max-width: 88%; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <strong style="font-size:0.98rem;">✨ Live AI Study &amp; Visa Advisor</strong>
+    <a href="./chat.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <span class="brand-name">studhelp<span>.ai</span></span>
+    </a>
     <nav>
       <a href="./index.html">Rule-Based Bot</a>
       <a href="../09-pgwp-cip-eligibility-checker/">CIP Checker</a>
@@ -146,40 +261,43 @@
 
   <main class="chat-wrap">
     <div class="messages" id="messages">
-      <div class="msg bot">Hi! Ask me any free-form study abroad or Canada visa question—for example: "My parents want nursing, I have a B.Tech and ₹22 Lakhs, what should I do?"</div>
+      <div class="msg bot">
+        <p><strong>Welcome to studhelp.ai!</strong> Ask me any free-form study abroad or Canada visa question—for example:</p>
+        <p><em>"My parents want nursing, I have a B.Tech and ₹22 Lakhs, what should I do?"</em></p>
+      </div>
     </div>
 
     <form class="input-row" id="chatForm">
-      <input type="text" id="userInput" placeholder="Type your budget, education, and question..." autocomplete="off" required />
+      <input type="text" id="userInput" placeholder="Ask studhelp.ai about programs, PGWP, visas, or budgets..." autocomplete="off" required />
       <button type="submit" id="sendBtn">Send</button>
     </form>
   </main>
 
   <script>
-const WORKER_URL = "https://study-abroad-ai-proxy.mohittanvar57.workers.dev";;
+    const WORKER_URL = "https://study-abroad-ai-proxy.mohittanvar57.workers.dev";
 
     const messages = document.getElementById("messages");
     const chatForm = document.getElementById("chatForm");
     const userInput = document.getElementById("userInput");
     const sendBtn = document.getElementById("sendBtn");
 
-  function setBotMarkdown(el, text) {
-  const html = marked.parse(text);
-  el.innerHTML = DOMPurify.sanitize(html);
-}
+    function setBotMarkdown(el, text) {
+      const html = marked.parse(text);
+      el.innerHTML = DOMPurify.sanitize(html);
+    }
 
-function addMsg(text, role) {
-  const div = document.createElement("div");
-  div.className = `msg ${role}`;
-  if (role === "bot") {
-    setBotMarkdown(div, text);
-  } else {
-    div.textContent = text;
-  }
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
-  return div;
-}
+    function addMsg(text, role) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      if (role === "bot") {
+        setBotMarkdown(div, text);
+      } else {
+        div.textContent = text;
+      }
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+      return div;
+    }
 
     chatForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -200,6 +318,7 @@ function addMsg(text, role) {
         });
         const data = await res.json();
         setBotMarkdown(loading, data.reply || data.error || "No response received.");
+        messages.scrollTop = messages.scrollHeight;
       } catch {
         loading.textContent = "Could not connect to the AI proxy. Check your Cloudflare Worker URL and CORS origin.";
       } finally {
