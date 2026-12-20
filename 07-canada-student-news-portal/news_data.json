@@ -1,7 +1,18 @@
 {
-  "last_updated_utc": "2026-12-20 12:34 UTC",
+  "last_updated_utc": "2026-12-20 18:38 UTC",
   "sources_count": 5,
   "articles": [
+    {
+      "title": "If you share roots with the Christmas tree on Boston Common, you may qualify for a Canadian passport",
+      "link": "https://www.cicnews.com/2026/12/if-you-share-roots-with-the-christmas-tree-on-boston-common-you-may-qualify-for-a-canadian-passport-1283799.html",
+      "published": "Sun, 20 Dec 2026 17:10:53 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "Last month, on November 18, nearly 180 schoolchildren gathered on Henry and Pat Knol’s property in East Amherst, Nova Scotia. They cheered as a crew cut down the family’s 46-foot white spruce. Six days later, the tree rolled onto Boston Common under police...",
+      "full_brief": "Last month, on November 18, nearly 180 schoolchildren gathered on Henry and Pat Knol’s property in East Amherst, Nova Scotia. They cheered as a crew cut down the family’s 46-foot white spruce. Six days later, the tree rolled onto Boston Common under police escort. Santa met it there, along with Provincetown’s town crier and an onlooker waving a Canadian flag. On December 3, Boston Mayor Michelle Wu lit it in front of thousands of people, with Nova Scotia’s premier at her side. It stands on the Common through the holidays. Most Bostonians know the tree is a thank-you. Nova Scotia sends one every year to repay Boston for its help after the Halifax Explosion of 1917.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/tree-for-boston-2025-1.jpg"
+    },
     {
       "title": "Alberta invites 678 workers to pursue provincial nomination",
       "link": "https://www.cicnews.com/2026/12/alberta-invites-678-workers-to-pursue-provincial-nomination-1283752.html",
@@ -47,20 +58,31 @@
       "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/pause-extended-private-sponsorship.jpg"
     },
     {
-      "title": "Nova Scotia selects 628 workers for provincial immigration",
-      "link": "https://www.cicnews.com/2026/12/nova-scotia-selects-628-workers-for-provincial-immigration-1283746.html",
-      "published": "Fri, 18 Dec 2026 18:25:14 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "In November 2026, Nova Scotia selected 628 workers from its Expression of Interest (EOI) pool to have their applications processed, according to the province’s EOI Selection webpage, last updated Dec. 16, 2026. The EOI pool contains submissions under both...",
-      "full_brief": "In November 2026, Nova Scotia selected 628 workers from its Expression of Interest (EOI) pool to have their applications processed, according to the province's EOI Selection webpage, last updated Dec. 16, 2026. The EOI pool contains submissions under both the Nova Scotia Nominee Program (NSNP) and the Atlantic Immigration Program (AIP), with those selected assessed for a provincial nomination or an AIP endorsement. Under Nova Scotia's EOI model, each submission constitutes a complete application, and selection does not result in an invitation to apply, as is the practice in many other provinces.",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/iStock-1715262513-modified-a4cdfa96-97a3-4854-bfc7-68115d70b13d1.jpg"
-    },
-    {
       "title": "Canada and India sign mobility pact as Modi backs branch campuses - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSkY1OGZmVV9TSnU2UTNVdEdSeEVFOHcwdUVQbHNEZ3B1Q2N0a2Y4WUo0WWw1VVIwbkhfdVlTaVIyZ3UwUHI1ekRvVjJxUmlCdjk4RU1CZWpzd1hHX1FvbFh5el9MSE5zcFNzNVA0UEYzY2hlbXkyYWdXOEtyQWdQZVpfYU40c1NfLUFOM3lyRFpsX28?oc=5",
       "published": "Fri, 18 Dec 2026 09:59:14 GMT",
+      "source": "The PIE News Canada",
+      "category": "Work & Careers",
+      "badge_color": "#6d28d9",
+      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
+      "title": "The Home Office has lost its RAG on compliance - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE41NS11WmFZUTloY25oUUxmNmRBNDhwdzRINHFCTlhXa0Q1bGdzWjJDdnBGUnJVVXRpeWREemFYWEtmSHF1Vks5eWo4aUZwUHhsOXJQUjlRenpXUnhsM2pZVUNVX2lVa29xTGV3bEJRd08wd1Jabk9rYU13?oc=5",
+      "published": "Sat, 19 Dec 2026 10:14:24 GMT",
+      "source": "The PIE News Canada",
+      "category": "Work & Careers",
+      "badge_color": "#6d28d9",
+      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
+      "title": "Finland to tie student residence permits to language proficiency - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVlQxaE8xdXY1cmdPMTNtU0lYVElhVXlmOTNnZnljS0NqNEJNYU83M3huZ3JUY1FOX1dRamYyeXNJaVFEbFFWMWFTUzFIdURQZmpIczBudS1MUDhnd1MzTDdNV1FyZUFaRWtkczFBN0J6a1lzY0h5ZzZ1Z2N5MGxzOTJCS01OYXk0OTNtZnBXZjN0Zw?oc=5",
+      "published": "Wed, 16 Dec 2026 13:57:28 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
@@ -83,28 +105,6 @@
       "title": "US: State Department warns of longer visa processing times - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZy1EMUh5azdhMVIzcnhOT0QwcFk4UDJOSGctcGV2RHJVQWZWY1MybHE1WGppaWptcVNDcTVUSDRmQnU3eFBpWGtOazc3ZVhhTW9UWXBUUGhUdkVrUDRjcU05Ulp6N0hXT2xta2xCRUtKemlNVzFkbGNQNjZudHdZVEhpcGxaR3k1?oc=5",
       "published": "Wed, 16 Dec 2026 13:57:28 GMT",
-      "source": "The PIE News Canada",
-      "category": "Work & Careers",
-      "badge_color": "#6d28d9",
-      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "banner": ""
-    },
-    {
-      "title": "Australia’s net overseas migration falls for third straight year as student arrivals drop - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUFdxeDkyaGNJdVFkck01Sm5YNFlfbU9BSlZ2TlNfdkhhRF9UaE1FbXo5S3hmSjdTRFRIWTFJV1dsOE5LVHJwdWc0ZHpOel9WcFVBTENtdnpuV2Z6WmhzUEdUbnNGU0JFdFM2U3ozeFd5OEdZMEJTUWtpZWpBcVdJdVJyWkJqVXdkbkJzUVNORFFvakM3NXFVZDRHaW4yRzZvaHpjbTIxRXJZQ0hyelItX0dn?oc=5",
-      "published": "Fri, 18 Dec 2026 14:09:34 GMT",
-      "source": "The PIE News Canada",
-      "category": "Work & Careers",
-      "badge_color": "#6d28d9",
-      "summary": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official work & careers bulletin reported by The PIE News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "banner": ""
-    },
-    {
-      "title": "Why has Indian graduate enrolment in the US fallen by a third? - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQmV4bVpZdXhSWjZUMGx2TW8zdUUwTUpFaFptV0p3dmNxNW5ybFVVT09VUGR5TWh2emc3X2JDc1hRSm5TenQ2VmVOQlU2aVo1OFNFTFROOXU5VWdUaldlWk5HRmVsRExsdzFteV9PWFhNZlhyQWhHWC1hSGFsTk50NFQwM3pRa2xDNlhsZ2p3?oc=5",
-      "published": "Tue, 15 Dec 2026 12:26:55 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
