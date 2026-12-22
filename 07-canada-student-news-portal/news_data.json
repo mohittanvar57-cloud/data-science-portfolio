@@ -1,7 +1,18 @@
 {
-  "last_updated_utc": "2026-12-22 06:49 UTC",
+  "last_updated_utc": "2026-12-22 12:43 UTC",
   "sources_count": 5,
   "articles": [
+    {
+      "title": "Filling out a Canadian citizenship by descent application for a child? These mistakes can get it returned",
+      "link": "https://www.cicnews.com/2026/12/filling-out-a-canadian-citizenship-by-descent-application-for-a-child-these-mistakes-can-get-it-returned-1283829.html",
+      "published": "Tue, 22 Dec 2026 11:00:36 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "Applying for a Canadian citizenship certificate on behalf of your child may look a lot like applying for yourself. It involves the same form, photographs, a signature, and the same mailing process. But there are a handful of points where a minor’s...",
+      "full_brief": "Applying for a Canadian citizenship certificate on behalf of your child may look a lot like applying for yourself. It involves the same form, photographs, a signature, and the same mailing process. But there are a handful of points where a minor’s application differs, and these can lead to common mistakes made by applicants.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/child-citizenship-application.jpg"
+    },
     {
       "title": "Prince Edward Island invites 103 workers to pursue provincial nomination in final scheduled draw of 2026",
       "link": "https://www.cicnews.com/2026/12/prince-edward-island-invites-103-workers-to-pursue-provincial-nomination-in-final-scheduled-draw-of-2026-1283836.html",
@@ -47,17 +58,6 @@
       "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/PoC_myths_residency_test.jpg"
     },
     {
-      "title": "If you share roots with the Christmas tree on Boston Common, you may qualify for a Canadian passport",
-      "link": "https://www.cicnews.com/2026/12/if-you-share-roots-with-the-christmas-tree-on-boston-common-you-may-qualify-for-a-canadian-passport-1283799.html",
-      "published": "Sun, 20 Dec 2026 17:10:53 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "Last month, on November 18, nearly 180 schoolchildren gathered on Henry and Pat Knol’s property in East Amherst, Nova Scotia. They cheered as a crew cut down the family’s 46-foot white spruce. Six days later, the tree rolled onto Boston Common under police...",
-      "full_brief": "Last month, on November 18, nearly 180 schoolchildren gathered on Henry and Pat Knol’s property in East Amherst, Nova Scotia. They cheered as a crew cut down the family’s 46-foot white spruce. Six days later, the tree rolled onto Boston Common under police escort. Santa met it there, along with Provincetown’s town crier and an onlooker waving a Canadian flag. On December 3, Boston Mayor Michelle Wu lit it in front of thousands of people, with Nova Scotia’s premier at her side. It stands on the Common through the holidays. Most Bostonians know the tree is a thank-you. Nova Scotia sends one every year to repay Boston for its help after the Halifax Explosion of 1917.",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/tree-for-boston-2025-1.jpg"
-    },
-    {
       "title": "Canada and India sign mobility pact as Modi backs branch campuses - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSkY1OGZmVV9TSnU2UTNVdEdSeEVFOHcwdUVQbHNEZ3B1Q2N0a2Y4WUo0WWw1VVIwbkhfdVlTaVIyZ3UwUHI1ekRvVjJxUmlCdjk4RU1CZWpzd1hHX1FvbFh5el9MSE5zcFNzNVA0UEYzY2hlbXkyYWdXOEtyQWdQZVpfYU40c1NfLUFOM3lyRFpsX28?oc=5",
       "published": "Fri, 18 Dec 2026 09:59:14 GMT",
@@ -91,8 +91,8 @@
       "banner": ""
     },
     {
-      "title": "Finland to tie student residence permits to language proficiency - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVlQxaE8xdXY1cmdPMTNtU0lYVElhVXlmOTNnZnljS0NqNEJNYU83M3huZ3JUY1FOX1dRamYyeXNJaVFEbFFWMWFTUzFIdURQZmpIczBudS1MUDhnd1MzTDdNV1FyZUFaRWtkczFBN0J6a1lzY0h5ZzZ1Z2N5MGxzOTJCS01OYXk0OTNtZnBXZjN0Zw?oc=5",
+      "title": "US: State Department warns of longer visa processing times - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZy1EMUh5azdhMVIzcnhOT0QwcFk4UDJOSGctcGV2RHJVQWZWY1MybHE1WGppaWptcVNDcTVUSDRmQnU3eFBpWGtOazc3ZVhhTW9UWXBUUGhUdkVrUDRjcU05Ulp6N0hXT2xta2xCRUtKemlNVzFkbGNQNjZudHdZVEhpcGxaR3k1?oc=5",
       "published": "Wed, 16 Dec 2026 13:57:28 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
@@ -102,9 +102,9 @@
       "banner": ""
     },
     {
-      "title": "Permanent residency not a guarantee but Canada \"needs and wants talent\" - The PIE News",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOajk2eWZuQ2U4LUt1MHR4SkVsUnlSQlhvRzFxMjZOZ3NUaVBwYXVRMzBJNEdyRGlabmVlQTZ6NWJZZEN0T1ZMY3dCUVUtWmhMSFNBWkdCaW5Uejlldld5b0pETWpTUkM4eE9YODEtWWEtbGo4cGZVS0U3UlJMZExBLXVXZnRURkFkOWZjV0N2VnhjSFZRWU5XLQ?oc=5",
-      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "title": "Finland to tie student residence permits to language proficiency - The PIE News",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVlQxaE8xdXY1cmdPMTNtU0lYVElhVXlmOTNnZnljS0NqNEJNYU83M3huZ3JUY1FOX1dRamYyeXNJaVFEbFFWMWFTUzFIdURQZmpIczBudS1MUDhnd1MzTDdNV1FyZUFaRWtkczFBN0J6a1lzY0h5ZzZ1Z2N5MGxzOTJCS01OYXk0OTNtZnBXZjN0Zw?oc=5",
+      "published": "Wed, 16 Dec 2026 13:57:28 GMT",
       "source": "The PIE News Canada",
       "category": "Work & Careers",
       "badge_color": "#6d28d9",
@@ -121,6 +121,17 @@
       "badge_color": "#1d4ed8",
       "summary": "Official immigration & visas bulletin reported by Canada.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "full_brief": "Official immigration & visas bulletin reported by Canada.ca. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
+      "title": "New Canada-India immigration pact will enable faster visa processing: IRCC - CBC",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5QRGtJdmJYSzdaUXQwZXFlVjI1b3F3RWFGT180R216R0NCUDc3dnhvWjdOUjd4bUJfTjdVZ2hhV3NxdTVyWDVlYVVqaUZET3NwOVdMOUZQWnI3UTlUdk4yZ0xER2o?oc=5",
+      "published": "Tue, 22 Dec 2026 09:03:23 GMT",
+      "source": "IRCC & Study Permit Wire",
+      "category": "Immigration & Visas",
+      "badge_color": "#1d4ed8",
+      "summary": "Official immigration & visas bulletin reported by CBC. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official immigration & visas bulletin reported by CBC. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "banner": ""
     },
     {
