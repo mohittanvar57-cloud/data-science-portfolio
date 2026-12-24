@@ -1,7 +1,29 @@
 {
-  "last_updated_utc": "2026-12-23 18:38 UTC",
+  "last_updated_utc": "2026-12-24 00:39 UTC",
   "sources_count": 5,
   "articles": [
+    {
+      "title": "Ordering Quebec vital records for Canadian citizenship by descent? BAnQ now issues authenticated copies, not certified ones",
+      "link": "https://www.cicnews.com/2026/12/ordering-quebec-vital-records-for-canadian-citizenship-by-descent-banq-now-issues-authenticated-copies-not-certified-ones-1283896.html",
+      "published": "Wed, 23 Dec 2026 19:30:18 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "Quebec’s provincial archives, Bibliothèque et Archives nationales du Québec (BAnQ), no longer issue certified copies of baptism, marriage, and burial records for immigration and citizenship purposes. BAnQ now provides “authenticated copies” instead, using...",
+      "full_brief": "Quebec’s provincial archives, Bibliothèque et Archives nationales du Québec (BAnQ), no longer issue certified copies of baptism, marriage, and burial records for immigration and citizenship purposes. BAnQ now provides “authenticated copies” instead, using a method adopted in November 2026. It says these copies meet the requirements of Immigration, Refugees and Citizenship Canada (IRCC). If you’re claiming Canadian citizenship by descent through a Quebec ancestor, you may need one of these records. BAnQ keeps the province’s vital records from 1621 to 100 years ago. Its baptism records can give your ancestor’s date of birth and the names of their parents.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/BAnQ_Authenticated_Documents.jpg"
+    },
+    {
+      "title": "IRCC opens work permit pools for 2027 International Experience Canada season",
+      "link": "https://www.cicnews.com/2026/12/ircc-opens-work-permit-pools-for-2027-international-experience-canada-season-1283892.html",
+      "published": "Wed, 23 Dec 2026 18:56:15 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "The 2027 International Experience Canada (IEC) season officially opened on Dec. 14, 2026, allowing eligible foreign nationals to submit a profile for a chance to be invited to apply for a Canadian work permit. Under the IEC program, citizens from 36...",
+      "full_brief": "The 2027 International Experience Canada (IEC) season officially opened on Dec. 14, 2026, allowing eligible foreign nationals to submit a profile for a chance to be invited to apply for a Canadian work permit. Under the IEC program, citizens from 36 countries and territories (aged 18–30 or 18–35) can live and work in Canada for up to two years with an IEC-specific work permit. Through the IEC 's pool-based selection system, candidates are invited to apply for work permits via periodic draws, with the first rounds of the 2027 season scheduled for the week of Jan. 18.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/IEC-WORK-PERMIT-POOLS-OPEN-2027.jpg"
+    },
     {
       "title": "Ontario reaches its 2026 OINP allocation, issues 14,119 nominations",
       "link": "https://www.cicnews.com/2026/12/ontario-reaches-its-2026-oinp-allocation-issues-14119-nominations-1283875.html",
@@ -34,28 +56,6 @@
       "summary": "Manitoba has opened an online portal through which eligible foreign nationals can request a work permit support letter under the Manitoba Workforce Transition Bridge (MWTB) temporary public policy. The Manitoba Provincial Nominee Program (MPNP) announced...",
       "full_brief": "Manitoba has opened an online portal through which eligible foreign nationals can request a work permit support letter under the Manitoba Workforce Transition Bridge (MWTB) temporary public policy. The Manitoba Provincial Nominee Program (MPNP) announced the opening of the portal in a notice published on its official news webpage on Dec. 21, 2026. The portal is limited to those who received a Manitoba support letter in 2024 or 2025 under the now-expired Temporary Public Policy to Facilitate Work Permits for Prospective Provincial Nominee Program Candidates (TPP) , and whose resulting work permit has expired or will expire within the next 60 days.",
       "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/Manitoba-support-letter-open-work-permit.jpg"
-    },
-    {
-      "title": "Filling out a Canadian citizenship by descent application for a child? These mistakes can get it returned",
-      "link": "https://www.cicnews.com/2026/12/filling-out-a-canadian-citizenship-by-descent-application-for-a-child-these-mistakes-can-get-it-returned-1283829.html",
-      "published": "Tue, 22 Dec 2026 11:00:36 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "Applying for a Canadian citizenship certificate on behalf of your child may look a lot like applying for yourself. It involves the same form, photographs, a signature, and the same mailing process. But there are a handful of points where a minor’s...",
-      "full_brief": "Applying for a Canadian citizenship certificate on behalf of your child may look a lot like applying for yourself. It involves the same form, photographs, a signature, and the same mailing process. But there are a handful of points where a minor’s application differs, and these can lead to common mistakes made by applicants.",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/child-citizenship-application.jpg"
-    },
-    {
-      "title": "Prince Edward Island invites 103 workers to pursue provincial nomination in final scheduled draw of 2026",
-      "link": "https://www.cicnews.com/2026/12/prince-edward-island-invites-103-workers-to-pursue-provincial-nomination-in-final-scheduled-draw-of-2026-1283836.html",
-      "published": "Mon, 21 Dec 2026 20:08:31 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "Prince Edward Island (PEI) conducted another provincial immigration draw on Dec. 16, inviting 103 workers to apply for nomination. In keeping with its selection priorities throughout 2026, PEI targeted workers employed in sectors and occupations of...",
-      "full_brief": "Prince Edward Island (PEI) conducted another provincial immigration draw on Dec. 16, inviting 103 workers to apply for nomination. In keeping with its selection priorities throughout 2026, PEI targeted workers employed in sectors and occupations of economic importance to the province, with priority consideration given to graduates of select local post-secondary institutions. Selected candidates have a 15-day window following receipt of their invitation to submit a complete application for provincial nomination . Once nominated, they can apply to the federal government for permanent residence (PR).",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/PEI-FINAL-SCHEDULED-DRAW.jpg"
     },
     {
       "title": "Canada and India sign mobility pact as Modi backs branch campuses - The PIE News",
@@ -113,9 +113,20 @@
       "banner": ""
     },
     {
+      "title": "IRCC opens work permit pools for 2027 International Experience Canada season - CIC News",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcGRqSG90Q1lnWTAydU9NQU1VNHdxLURRMkxpbFItTVhzR0RZWHExSmE0d1BpdENFaE9CZE5ibF9wdi1IRk4ySVhrZXFkSWJjd1ZwU0l4N3Y0aUxUdDZYUUxKN0tXLUZxWV9Kc1RpeGNLQlV0SHJFeFRybVI0aGhYcUhIZE5YVW10RHV0S0lkWTRteWR5NUxZVDc4MlFnZEVjWHl0dVVBbFo3bFpSMlNjWWRuc3I1R0s5cTl4b2lR0gHDAUFVX3lxTFBIaXFFNEE2WWs2ZVV3TXBITlZFYWNTcTJleFpKMnhVRGJzZ3ZTYW9CS1ZjT0N2TTR0d2FvYXVDLVJjMGd4b29vMUMyNkdMVDRmdUU1RzlMT0g5TS1GYkxkc3VXa2RLSk1FUEhUNTU1WlBWUVFVNkdqVGFlWHdLRDhLNEZjTGIyTk50bFVydUg2dHJ0SFhQUmt3cmhhNzA3VDNpY0xJQm53TmIyZl9XRVQ3OE1NX0U3YXBnRXJ4Vlpna2JXQQ?oc=5",
+      "published": "Wed, 23 Dec 2026 18:59:58 GMT",
+      "source": "IRCC & Study Permit Wire",
+      "category": "Immigration & Visas",
+      "badge_color": "#1d4ed8",
+      "summary": "Official immigration & visas bulletin reported by CIC News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official immigration & visas bulletin reported by CIC News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "banner": ""
+    },
+    {
       "title": "2026 in review: The stories that shaped international education in Canada - The PIE News",
       "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPaWFwU244WEw3ZldRUnNxclB2UE80UU1UM3RlWHRpOGRsQU5McFVrOUNseU9jbnBSMDR5VUtBOURKM1ZfaDdCdjYxcHVMa2lZaDhzdTE4enlSenMwZGVreGZQcjFyd3RzdEJUT0d4ZnVfeW5RdmRYYkFQYTRuazREbXNiTTJEeXY3U2kyclZuYlF6UVlxY3NienhaT2QzMmFQb1FwN0tlcXdzMUxHc0FhVnB1MmJYSWV2YnRETWpYYzU2QUhQb3FvT2JVOUhGcl9hck85SXpwM1dNM0pVQy0xVGUwc2ZuNjNONEg5WUlBOWNBdElsV1hsb09YVlU?oc=5",
-      "published": "Wed, 23 Dec 2026 14:48:45 GMT",
+      "published": "Wed, 23 Dec 2026 14:56:25 GMT",
       "source": "IRCC & Study Permit Wire",
       "category": "Immigration & Visas",
       "badge_color": "#1d4ed8",
@@ -146,25 +157,25 @@
       "banner": ""
     },
     {
-      "title": "Canada sets study permit cap for 2027 - CIC News",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNcHRHWnNoaFRodDRtNjZYZHk0STJTaG1kZ3Mtd0hPNmY1NG9BWmMwY2t2elBHRjNfcDVJSzg5b0JlUnJNei1mZFF2bHlIaFVoOHZSMVE1Um1ES3dxR3hIVVBCeF9zeFN2MkdkZnRVRVd2RHBHS0Z0NWR0aGhRQXhPNnBMcXdtdGxHSVHSAY8BQVVfeXFMT2FJUkNuaUhXM1p6Q1FIek5EYmY0dmlWYzR5WVFOZjZvX2hrT2VYX0ppNHRXYXR0YnU1bEN6WGVyT24yaDZId0NQNi1zWmNrMld3MFVTem9wZEZJXzVsOGZGUXlFWGJBRTJqNjBnaXM3YkYwVXpzM0FWVVJ5Ym5ZNUlRb0M0T1dyR2hIdkZqV2c?oc=5",
-      "published": "Wed, 02 Dec 2026 08:00:00 GMT",
+      "title": "Canada: 2027 International Student Cap and Provincial and Territorial Allocations Announced - Fragomen",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRnFwc3FrVnVCWkdFVmxlclpwcV8zSjRuT0VVbGhhZjN0WVVpYXFWWGdvN0FDclpNWmZ1Q2RjbE5Ld3lqQnY5eHBfbGYtOUgtbEFSS2Zpek5ScDNZc0FnZk50akN0OGVvY0pUOGhBTTN5VzVzak9TalNrS2NSakJTUlJMSS1jQVd3MURJVkpNUXhKQjBWTXJCZDFnUFhvN1VSRHVUamNYZE1LQ1RVS213dnNHcmNFMVJBSGtFdUstSDk5ZWkwWFpYRA?oc=5",
+      "published": "Thu, 03 Dec 2026 08:00:00 GMT",
       "source": "IRCC & Study Permit Wire",
       "category": "Immigration & Visas",
       "badge_color": "#1d4ed8",
-      "summary": "Official immigration & visas bulletin reported by CIC News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official immigration & visas bulletin reported by CIC News. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "summary": "Official immigration & visas bulletin reported by Fragomen. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official immigration & visas bulletin reported by Fragomen. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "banner": ""
     },
     {
-      "title": "Feds insist new Canada-India immigration pact fast-tracks applications. Opposition MPs want the details - CBC",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5QRGtJdmJYSzdaUXQwZXFlVjI1b3F3RWFGT180R216R0NCUDc3dnhvWjdOUjd4bUJfTjdVZ2hhV3NxdTVyWDVlYVVqaUZET3NwOVdMOUZQWnI3UTlUdk4yZ0xER2o?oc=5",
-      "published": "Tue, 22 Dec 2026 10:15:37 GMT",
-      "source": "IRCC & Study Permit Wire",
-      "category": "Immigration & Visas",
-      "badge_color": "#1d4ed8",
-      "summary": "Official immigration & visas bulletin reported by CBC. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official immigration & visas bulletin reported by CBC. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "title": "The dangers of over-securitization - University Affairs",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAwSjZrN2N4Y043dDNOQTJpaDBnNHM2UjRiVDU3RlN1QWFraFdjUDNXSVZEeFB5d2FYQ3JZT3ZyVGpEVXdaN2YwZjhXQmc2R0tUOE1ibk9oZjZzSW1QVUNoN0VnbXd1cFdUbWNxVXd6V0d0WkRDWE5ZR3JQcjI?oc=5",
+      "published": "Fri, 22 May 2026 07:00:00 GMT",
+      "source": "University Affairs & Campus Wire",
+      "category": "Universities & Admissions",
+      "badge_color": "#0369a1",
+      "summary": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
+      "full_brief": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
       "banner": ""
     },
     {
@@ -201,20 +212,9 @@
       "banner": ""
     },
     {
-      "title": "Getting research out of the lab: supporting the “Third Mission” of Canadian universities - University Affairs",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOR0h6VTlmVGFBMFZyMElUekNWdGFkNUpqVUVBMlJoMEo5a3J5RldjdXR0aUpuemZMVHBkTUxWQTRRU1VUcWdWSE5wSmowVHhkZUNYb3NrWk1MNzltS0NBbS1NZW9XQ2oxcFVFTF9pNlI5bzFuZEJLVEJRX25vUGNHTWloa2p3Tm8wc1NsQXNYZUdjXzE0VHNTM1pkNHdBRGFUeEY1MTRoX0VyZEpvaHpSbDJkbnVyUldVcWtRci1US3o?oc=5",
-      "published": "Sun, 17 May 2026 07:00:00 GMT",
-      "source": "University Affairs & Campus Wire",
-      "category": "Universities & Admissions",
-      "badge_color": "#0369a1",
-      "summary": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "full_brief": "Official universities & admissions bulletin reported by University Affairs. Open Quick Brief or Read to review full policy impacts for international applicants in Canada.",
-      "banner": ""
-    },
-    {
-      "title": "The dangers of over-securitization - University Affairs",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAwSjZrN2N4Y043dDNOQTJpaDBnNHM2UjRiVDU3RlN1QWFraFdjUDNXSVZEeFB5d2FYQ3JZT3ZyVGpEVXdaN2YwZjhXQmc2R0tUOE1ibk9oZjZzSW1QVUNoN0VnbXd1cFdUbWNxVXd6V0d0WkRDWE5ZR3JQcjI?oc=5",
-      "published": "Fri, 22 May 2026 07:00:00 GMT",
+      "title": "Canadian universities and the new defence imperative: the case in favour - University Affairs",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSHBWQW9rOGVpTEdVelhObC00QTBuTzZXbHdtMjcwMXBMUWxDaVpUSXVxVXFENnZPT1BLX1ZkT1NhS0lPRkFGVTloVl8xSU1HU1ZTcEU1VUJQR3hPTUJxQ0h1VWJwdDF6YTVsTy1RLTRfOW1rQmdtZWxHOG93WThZa2FZZVN0cTF0akRwTGxaNVFGd3o2Y0ZnS0N0WWd6V3NmcHlWMWlzMUMySjZmaFE?oc=5",
+      "published": "Sun, 23 Aug 2026 07:00:00 GMT",
       "source": "University Affairs & Campus Wire",
       "category": "Universities & Admissions",
       "badge_color": "#0369a1",
