@@ -1,7 +1,18 @@
 {
-  "last_updated_utc": "2027-01-01 06:56 UTC",
+  "last_updated_utc": "2027-01-01 12:41 UTC",
   "sources_count": 5,
   "articles": [
+    {
+      "title": "Canada opens permanent rural immigration program",
+      "link": "https://www.cicnews.com/2027/01/canada-opens-permanent-rural-immigration-program-0184053.html",
+      "published": "Fri, 01 Jan 2027 11:00:27 +0000",
+      "source": "CIC News (Canada Immigration)",
+      "category": "Immigration & Visas",
+      "badge_color": "#b91c1c",
+      "summary": "Canada’s Rural Community Immigration Program (RCIP) officially opened Jan. 1, 2027, offering eligible foreign workers a route to permanent residence (PR) through employment in one of 14 participating communities. The program replaces the Rural Community...",
+      "full_brief": "Canada's Rural Community Immigration Program (RCIP) officially opened Jan. 1, 2027, offering eligible foreign workers a route to permanent residence (PR) through employment in one of 14 participating communities. The program replaces the Rural Community Immigration Pilot following its same-day closure by Immigration, Refugees and Citizenship Canada (IRCC). IRCC will continue processing PR applications received under the pilot , while candidates who have already secured community recommendations may still apply within the original six-month validity period.",
+      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/RCIP-officially-launched.jpg"
+    },
     {
       "title": "Canada to provide work permits to new cohort of Manitoba workers with expired or expiring status",
       "link": "https://www.cicnews.com/2026/12/canada-to-provide-work-permits-to-new-cohort-of-manitoba-workers-with-expired-or-expiring-status-1284070.html",
@@ -45,17 +56,6 @@
       "summary": "Manitoba has announced plans to provide work permits to a new crop of provincial immigration candidates with expired or expiring permits. On Dec, 30, 2026, the province announced a new federal temporary public policy, which Immigration, Refugees and...",
       "full_brief": "Manitoba has announced plans to provide work permits to a new crop of provincial immigration candidates with expired or expiring permits. On Dec, 30, 2026, the province announced a new federal temporary public policy, which Immigration, Refugees and Citizenship Canada (IRCC) published on Dec. 31, 2026, to provide Manitoba-specific open work permits to up to 3,000 eligible foreign workers. According to the province, the permits will be for foreign workers who",
       "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/Mantioba-extends-TPP.jpg"
-    },
-    {
-      "title": "Canada extends work permit measure for PSTQ applicants through 2027",
-      "link": "https://www.cicnews.com/2026/12/canada-extends-work-permit-measure-for-pstq-applicants-through-2027-1284014.html",
-      "published": "Wed, 30 Dec 2026 20:13:05 +0000",
-      "source": "CIC News (Canada Immigration)",
-      "category": "Immigration & Visas",
-      "badge_color": "#b91c1c",
-      "summary": "Canada has extended a temporary measure that allows eligible foreign workers in Quebec to obtain work permits while the province assesses their applications for permanent selection under its Skilled Worker Selection Program (PSTQ). The measure, which had...",
-      "full_brief": "Canada has extended a temporary measure that allows eligible foreign workers in Quebec to obtain work permits while the province assesses their applications for permanent selection under its Skilled Worker Selection Program (PSTQ). The measure, which had been set to expire on Dec. 31, 2026, will now remain in place until Dec. 31, 2027, according to a notice published by Immigration, Refugees and Citizenship Canada (IRCC) on Dec. 23. Under the measure, eligible workers can continue working for their current employer in Quebec for up to 12 additional months as they await a decision on their Quebec Selection Certificate (CSQ), which they must hold to apply for permanent residence as Quebec-selected skilled workers.",
-      "banner": "https://www.cicnews.com/wp-content/uploads/2026/12/Quebec-PSTQ-extension-work-permits.jpg"
     },
     {
       "title": "2026 in review: The stories that shaped international education in Canada - The PIE News",
@@ -136,8 +136,8 @@
     },
     {
       "title": "IRCC opens work permit pools for 2027 International Experience Canada season - CIC News",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcGRqSG90Q1lnWTAydU9NQU1VNHdxLURRMkxpbFItTVhzR0RZWHExSmE0d1BpdENFaE9CZE5ibF9wdi1IRk4ySVhrZXFkSWJjd1ZwU0l4N3Y0aUxUdDZYUUxKN0tXLUZxWV9Kc1RpeGNLQlV0SHJFeFRybVI0aGhYcUhIZE5YVW10RHV0S0lkWTRteWR5NUxZVDc4MlFnZEVjWHl0dVVBbFo3bFpSMlNjWWRuc3I1R0s5cTl4b2lR0gHyBEFVX3lxTE9UUk05M2gwRXJURHhPOXJqWlpmTVozcUJrNjZwOGQzY1ZmakxvSFNCaXdMLTl3NkJhal9YUzR0aGx6SGRnZ3pIeEJaQXlpdGlSQlFaWTB4Z2hYaFRSQlEwYWo4RW92em4yTGNjTWRKejZBTWRVZTZueWlCWFA3WXN1ZGpqZ3I2RkJWUHpOdndkWjlDa1F2bUcwSm02WGFLb0d2UHpmWnI2d2xnU2JZWmUzS2VubExqaUVuYTBvZmxxUEp4bl9pV21YVnQ2dzZWV1d3a0JRb3p3c0djOC1RcDNfcGJjTEd2Q1hqbmoyMmlsWUV0S2N5eXRFWkl5eTF5Ry14VDhVaDVVY0gycFQtMmZXanQ4UjdSQ2xadTNpMEtXUVk4TlZLVWpnQjJmcnB2XzJmdHBqVHp0TUg1QzkzZ2EyWDlMTkNMOHJDWG1nSTFzckJUOWx0N2FMY1QzalJMLTlxQjVROTE5X2R6cFRzRTJZLXFBQk5objkzd3dFSFJqZFpXTl83ZUhxS0t0VjUxMzFtTG9tRnpVQXFPRzMwenR5a25jVHhNejA5bDBEZ3JTQllxdkdjb19rZ1dHNFF1a3JOZ2V3aW1OWGFQWEV3LUZJajJrSnlZaFFCQWNFd1VlbkVlelJDN3hkVTJfSHFkZEFQU2phMDVyUXQ0ZFc1VENGQmQzdk5FS0h2M1hBMzV0MWMwVlZmVWpZZTBBS1Y4ZExRS3huZjBHa3luU3paWjY0VDJqLUNVcGRMZEU2LW5IbnNJOHV4aHlTMWEtVjBJSDVuX2JWclFoNndrM0JoYWM0Ti01UXVHdnliNXRydkdrU0lR?oc=5",
-      "published": "Wed, 23 Dec 2026 18:59:58 GMT",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcGRqSG90Q1lnWTAydU9NQU1VNHdxLURRMkxpbFItTVhzR0RZWHExSmE0d1BpdENFaE9CZE5ibF9wdi1IRk4ySVhrZXFkSWJjd1ZwU0l4N3Y0aUxUdDZYUUxKN0tXLUZxWV9Kc1RpeGNLQlV0SHJFeFRybVI0aGhYcUhIZE5YVW10RHV0S0lkWTRteWR5NUxZVDc4MlFnZEVjWHl0dVVBbFo3bFpSMlNjWWRuc3I1R0s5cTl4b2lR0gHgBEFVX3lxTE9pd2tWWmxPSWI1M0ZaMFZ1bXlKTDgtOV9EU2RqeWhPN2xhVXg4YmJ0YnNjU3BjbkVLaVVwbVFEQkhEVjVaSHAydm4tMHRzeERGVFBkMGVFX1pkMy1BVnU2YV9MNkFmRkxmTTZOLTJFczlIaG5fY2c2RWxNZnQxa1BiNkp3bGVoQ3hxbFZDUDROSjZtS0Q5a0I4TzFVVFp2UzhaM09DLXlIcUJycS1VSnJVZ0pjaGdXaU56cUdONEwxZjNtZThsN0I0TllRNTRvQjhNYUQ2NURLQUcyXzFkUHZxMzBuLVNVX0UxZ1N2QWhObXJObmlURTBjdDBjWUg4VHN5MzhQTlZYeVBkclNvTmJiTlVmbnJLV3NTdmE5Tjl2dkI5aTNHZWpqZkkwRmVKblZJYjRIUWlBd1I4dW5lS0R3ZTBMajUyN1NYQldRLXQ5cUpqeFlYdmYtU0tMcWpsd1BYYWJvb1Q3UTJPXzAtT0d4LTNtNWlkNC1lUEVwZmo0LWt2WGlPQm5sem9DM1VsQ3hEMW8wQjJ4UlFfLVBQenVlVWFvTTBrbnNUa2xTMXhhUTQwakFrVVVOaU54NlQySXJ5RDNmbzgzLWt0OXBfblNpUUJTWU5tbkpDcXlNRU9kWkxpWWFOVW85TUFvRTBGd2lzVTMxV3B4RlVMTkxsRWxIdW9TeFVUTDFicDNSNElPdDl4alJZajlVWkd5THJvWjdTSkp0YTRIbEJPSUo0QzVHQ05kdG40Q1Q4amt4NkpELWFJak1pZmw5X3A3MmRxWUxsR2dIUUhibF8xcFA0ZTVW?oc=5",
+      "published": "Wed, 23 Dec 2026 08:00:00 GMT",
       "source": "IRCC & Study Permit Wire",
       "category": "Immigration & Visas",
       "badge_color": "#1d4ed8",
